@@ -224,6 +224,9 @@ footer .logo b{color:var(--brick)}
 .ev h3 a{color:inherit;text-decoration:none}.ev h3 a:hover{text-decoration:underline}
 .soon{margin:1.4rem 0 .6rem;font-size:1rem}
 .soonmore{margin:.8rem 0 0}.soonmore a{color:inherit;font-weight:600}
+.fnote{font-size:.82rem;line-height:1.45;opacity:.8;margin:.4rem 0}.fnote a{color:inherit}
+#contactForm textarea{width:100%;font:inherit;padding:.55rem .6rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical}
+#kontakt{margin-top:18px}
 </style>
 </head>
 <body>
@@ -317,16 +320,37 @@ footer .logo b{color:var(--brick)}
       <div class="submit" id="eintragen">
         <h2 style="font-size:1.5rem">Termin eintragen</h2>
         <p>Du veranstaltest etwas in Rostock? Schick uns die Eckdaten, wir nehmen es nach kurzer Prüfung in den Kalender auf.</p>
-        <form id="submitForm">
-          <label for="fTitle">Was?<input id="fTitle" required placeholder="z. B. Lesung mit Musik"></label>
-          <label for="fVenue">Wo?<input id="fVenue" required placeholder="Ort und Adresse"></label>
+        <form id="submitForm" name="termin" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="termin">
+          <p hidden><label>Nicht ausfüllen<input name="bot-field"></label></p>
+          <label for="fTitle">Was?<input id="fTitle" name="titel" required placeholder="z. B. Lesung mit Musik"></label>
+          <label for="fVenue">Wo?<input id="fVenue" name="ort" required placeholder="Ort und Adresse"></label>
           <div class="row2">
-            <label for="fDate">Datum<input id="fDate" type="date" required></label>
-            <label for="fTime">Beginn<input id="fTime" type="time" required></label>
+            <label for="fDate">Datum<input id="fDate" name="datum" type="date" required></label>
+            <label for="fTime">Beginn<input id="fTime" name="beginn" type="time" required></label>
           </div>
-          <label for="fCat">Kategorie<select id="fCat"></select></label>
+          <label for="fCat">Kategorie<select id="fCat" name="kategorie"></select></label>
+          <label for="fLink">Link (optional)<input id="fLink" name="link" type="url" placeholder="https://…"></label>
+          <label for="fOrg">Veranstalter<input id="fOrg" name="veranstalter" required placeholder="Name des Veranstalters"></label>
+          <label for="fMail">E-Mail für Rückfragen<input id="fMail" name="email" type="email" required placeholder="wird nicht veröffentlicht"></label>
+          <p class="fnote">Wir prüfen jeden Termin, bevor er erscheint. Deine E-Mail-Adresse wird nicht veröffentlicht. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
           <button class="btn" type="submit">Termin vorschlagen</button>
-          <p class="ok" id="ok" hidden>In dieser Vorschau wird noch nichts gespeichert. Sobald das Formular angebunden ist, landet dein Termin hier zur Prüfung.</p>
+          <p class="ok" id="ok" hidden role="status"></p>
+        </form>
+      </div>
+
+      <div class="submit" id="kontakt">
+        <h2 style="font-size:1.5rem">Kontakt</h2>
+        <p>Fragen, Hinweise oder ein Fehler im Kalender? Schreib uns.</p>
+        <form id="contactForm" name="kontakt" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="kontakt">
+          <p hidden><label>Nicht ausfüllen<input name="bot-field"></label></p>
+          <label for="cName">Name<input id="cName" name="name" required autocomplete="name"></label>
+          <label for="cMail">E-Mail<input id="cMail" name="email" type="email" required autocomplete="email"></label>
+          <label for="cMsg">Nachricht<textarea id="cMsg" name="nachricht" rows="5" required></textarea></label>
+          <p class="fnote">Wir nutzen deine Angaben nur, um dir zu antworten. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+          <button class="btn" type="submit">Nachricht senden</button>
+          <p class="ok" id="cok" hidden role="status"></p>
         </form>
       </div>
     </aside>
@@ -505,7 +529,18 @@ footer .logo b{color:var(--brick)}
   $("searchForm").addEventListener("submit",function(e){e.preventDefault()});
 
   $("fCat").innerHTML=Object.keys(CATS).map(function(c){return '<option>'+c+'</option>'}).join("");
-  $("submitForm").addEventListener("submit",function(e){e.preventDefault();$("ok").hidden=false});
+  function netlifySend(form,okEl,okText){
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var btn=form.querySelector("button[type=submit]");btn.disabled=true;
+      fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(form)).toString()})
+        .then(function(r){if(!r.ok)throw 0;form.reset();okEl.textContent=okText;okEl.hidden=false})
+        .catch(function(){okEl.textContent="Das hat leider nicht geklappt. Bitte schreib uns an info@rostock-wasgeht.de.";okEl.hidden=false})
+        .then(function(){btn.disabled=false});
+    });
+  }
+  netlifySend($("submitForm"),$("ok"),"Danke! Dein Termin ist angekommen. Wir prüfen ihn und melden uns bei Rückfragen.");
+  netlifySend($("contactForm"),$("cok"),"Danke für deine Nachricht! Wir melden uns so bald wie möglich.");
 
   /* ---------- Jahreskalender ---------- */
   var WD=["Mo","Di","Mi","Do","Fr","Sa","So"];
