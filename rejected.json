@@ -1,5 +1,5 @@
 {
-  "stand": "2026-11-30",
+  "stand": "2026-12-03",
   "termine": [
     {
       "titel": "Kammerkonzert – Beethoven, Schumann",
@@ -24,6 +24,38 @@
       "link": "https://stadtgestalten.org/wohnprojekte/adventskloenen-gemeinschaftliches-wohnen/",
       "grund": "Unvollständig: Ort fehlt; zudem eher Gruppentreffen mit Anmeldung per E-Mail statt öffentlicher Veranstaltung.",
       "lauf": "2026-11-25"
+    },
+    {
+      "titel": "MICHAEL HATZIUS",
+      "datum": "2027-05-29",
+      "ort": "moya Kulturbühne",
+      "link": "https://www.moya.ro/de/programm/alle_termine/michael-hatzius-3.html",
+      "grund": "Heute steht auf der Terminseite kein „entfällt“ mehr; die Seite ist geleert (Datum 01.01.1970, keine Zeiten) und der Termin fehlt in den kommenden Veranstaltungen. Zusammen mit der „entfällt“-Markierung vom 30.11. als abgesagt gewertet; als „abgesagt“ markieren, nicht löschen.",
+      "lauf": "2026-12-03"
+    },
+    {
+      "titel": "MICHAEL HATZIUS",
+      "datum": "2027-05-30",
+      "ort": "moya Kulturbühne",
+      "link": "https://www.moya.ro/de/programm/alle_termine/michael-hatzius-2.html",
+      "grund": "Wie 29.05.: Terminseite geleert (01.01.1970, keine Einlass-/Beginnzeit), nicht mehr in der Programmliste; am 30.11. als „entfällt“ markiert. Als abgesagt markieren.",
+      "lauf": "2026-12-03"
+    },
+    {
+      "titel": "Opennet Weihnachtsmarkt-Runde",
+      "datum": "2026-12-07",
+      "ort": "Treffpunkt Kröpeliner Tor",
+      "link": "https://stadtgestalten.org/opennet/opennet-weihnachtsmarkt-runde-am-0712-um-1730/",
+      "grund": "von Laila abgelehnt (03.12.2026): offene Vereinsrunde, kein Veranstaltungscharakter",
+      "lauf": "2026-12-03"
+    },
+    {
+      "titel": "Frei.Wild – Von Heimat zu Heimat Open Airs 2027",
+      "datum": "2027-08-06",
+      "ort": "IGA Park Rostock, Parkbühne",
+      "link": "https://iga-park-rostock.de/veranstaltungen/frei-wild/",
+      "grund": "von Laila abgelehnt (03.12.2026)",
+      "lauf": "2026-12-03"
     }
   ]
 }
