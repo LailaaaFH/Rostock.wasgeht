@@ -54,34 +54,6 @@
       "ticketstatus": "Vorverkauf"
     },
     {
-      "id": "2026-12-05-fuehrung-die-marienkirche-erzaehlt-st-marien-kirche-ros",
-      "titel": "Führung: Die Marienkirche erzählt…",
-      "datum": "2026-12-05",
-      "datum_bis": null,
-      "beginn": "10:00",
-      "ende": "10:45",
-      "wiederholung": "wöchentlich (samstags, außer Feiertage, Wintersaison)",
-      "ort": "St.-Marien-Kirche Rostock – Treffpunkt Westeingang Turm",
-      "adresse": "Bei der Marienkirche 1, 18055 Rostock",
-      "stadtteil": "Stadtmitte",
-      "bereich": "Sport/Märkte/Feste/Führungen",
-      "unterkategorie": "Führung",
-      "musikrichtung": null,
-      "altersgruppe": "alle",
-      "preis": "4,00 € / ermäßigt 3,00 € / unter 18 frei",
-      "barrierefrei": "unbekannt",
-      "link": "https://marienkirche-rostock.de/aktuelles",
-      "anbieter": "St.-Marien-Kirche Rostock",
-      "quelle": "sammler",
-      "bild_rechte": "kein Bild",
-      "kurztext": "Samstags-Führung durch die Marienkirche: In einer Dreiviertelstunde erfährst du mehr über Rostocks große Backsteinkirche.",
-      "status": "gelb",
-      "pruefnotiz": "Quelle Nr. 27 „prüfen“; Link nur /aktuelles; wöchentliche Samstagsführung, Ende der Wintersaison unklar und Ausfälle (u. a. 16./23.01.2027, Kirche nur für Gottesdienste) nicht festgelegt. Linkcheck nicht möglich (keine Webrecherche in diesem Lauf). | 03.12.2026 Recherche: Bestätigt: jeden Samstag (außer Feiertage) 10:00–10:45, 4 €/erm. 3 €/unter 18 frei, Treffpunkt Westeingang Turm. Ende der Wintersaison nicht genannt. 26.12.2026 ist Samstag und Feiertag → keine Führung. Winterschließung 11.–24.01.2027 (nur Gottesdienste) – Führungen 16./23.01. nicht ausdrücklich abgesagt. (Quelle: https://marienkirche-rostock.de/aktuelles) | Frage an Laila: Sollen 26.12.2026 sowie 16. und 23.01.2027 (Winterschließung) als Ausfall ausgeschlossen werden? Ende der Wintersaison ist nicht veröffentlicht.",
-      "wochentage": [
-        6
-      ]
-    },
-    {
       "id": "2026-12-05-vorlesezeit-fuer-kinder-36-jahre-am-sams-stadtbibliothek-rost",
       "titel": "Vorlesezeit für Kinder (3–6 Jahre) am Samstag",
       "datum": "2026-12-05",
