@@ -387,10 +387,12 @@ footer .logo b{color:var(--brick)}
     if(b.indexOf("Kinder")===0)return "Familie";
     if(/party|clubnacht|rave/.test(u))return "Party";
     if(/konzert|festival|musik|jazz|orgel/.test(u))return "Musik";
-    if(/theater|comedy|musical|kabarett|lesung|slam|oper/.test(u))return "Bühne";
+    if(/theater|schauspiel|gastspiel|vorspiel|puppenspiel|comedy|musical|kabarett|lesung|slam|oper/.test(u))return "Bühne";
     if(/kino|film/.test(u))return "Kino";
     if(/ausstellung|kunst|vortrag|museum/.test(u))return "Kunst";
-    if(/sport|spiel|lauf/.test(u))return "Sport";
+    if(b.indexOf("Musik")===0)return "Musik";
+    if(b.indexOf("Bühne")===0)return "Bühne";
+    if(/\bsport|heimspiel|spieltag|eishockey|basketball|fußball|handball|volleyball|oberliga|bundesliga|\blauf|marathon/.test(u))return "Sport";
     if(/führung|tour|strand/.test(u))return "Draußen";
     if(/markt|fest/.test(u))return "Markt";
     if(b.indexOf("Musik")===0)return "Musik";
