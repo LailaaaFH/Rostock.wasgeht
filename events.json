@@ -11930,6 +11930,31 @@
       "status": "gelb",
       "pruefnotiz": "Termin 09.06.2028 liegt mehr als 18 Monate in der Zukunft. Quelle IGA Park hat Status „prüfen“ (noch nicht auf Vertrauensliste bestätigt).",
       "ticketstatus": "Vorverkauf"
+    },
+    {
+      "id": "2027-01-12-early-bird-release-sarah-j-maas-thalia",
+      "titel": "Early-Bird-Release: Sarah J. Maas – „A Court of Forgotten Melody“",
+      "datum": "2027-01-12",
+      "datum_bis": null,
+      "beginn": "07:30",
+      "ende": null,
+      "wiederholung": "einmalig",
+      "ort": "Thalia Rostock",
+      "adresse": "Breite Straße 15–17, 18055 Rostock",
+      "stadtteil": "Stadtmitte",
+      "bereich": "Bühne/Kino/Lesung/Kunst",
+      "unterkategorie": "Buchpremiere",
+      "musikrichtung": null,
+      "altersgruppe": "alle",
+      "preis": "siehe Link",
+      "barrierefrei": "unbekannt",
+      "link": "https://thalia.reservix.de/events",
+      "anbieter": "Thalia Rostock",
+      "quelle": "formular",
+      "bild_rechte": "kein Bild",
+      "kurztext": "Für alle Fans der Reihe um das Reich der sieben Höfe: Der neue Band von Sarah J. Maas gibt's hier schon vor der regulären Ladenöffnung.",
+      "status": "gruen",
+      "pruefnotiz": "Von Laila eingereicht (Instagram thalia_rostock, 06.12.). Tickets in der Buchhandlung und über thalia.reservix.de/events."
     }
   ]
 }
