@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-03",
+  "stand": "2026-12-10",
   "termine": [
     {
       "titel": "Kammerkonzert – Beethoven, Schumann",
@@ -64,6 +64,46 @@
       "link": "https://www.stadtbibliothek-rostock.de/de/angebote-service/vorlesezeit.php",
       "grund": "von Laila abgelehnt (03.12.2026): stattdessen Einzeltermine aus dem Veranstaltungskalender der Stadtbibliothek übernehmen",
       "lauf": "2026-12-03"
+    },
+    {
+      "titel": "Achtsam morden",
+      "datum": "2026-12-25",
+      "ort": "Volkstheater Rostock – Kleine Komödie Warnemünde",
+      "link": "https://www.volkstheater-rostock.de/spielplan/monatsplan/achtsam-morden/6368/",
+      "grund": "Falsches Datum/Dublette: Termin-ID 6368 gehört laut Monatsplan Dezember zum 23.12.2026; am 25.12. kein „Achtsam morden“ (Kurzlauf 10.12.2026).",
+      "lauf": "2026-12-10"
+    },
+    {
+      "titel": "Vorlesezeit (3–6 Jahre)",
+      "datum": "2026-12-16",
+      "ort": "Stadtbibliothek Rostock – Zentralbibliothek",
+      "link": "https://www.literaturhaus-rostock.de/junges-literaturhaus/kinder-und-jugendliteraturprojekte/vorlesezeit/",
+      "grund": "Einzeltermin nicht bestätigt (nur aus Regel „jeden Mittwoch 16 Uhr“ abgeleitet, Kalender der Stadtbibliothek nicht abrufbar); Laila hat am 03.12.2026 entschieden, nur Einzeltermine aus dem Veranstaltungskalender der Stadtbibliothek zu übernehmen.",
+      "lauf": "2026-12-10"
+    },
+    {
+      "titel": "Vorlesezeit (3–6 Jahre)",
+      "datum": "2026-12-23",
+      "ort": "Stadtbibliothek Rostock – Zentralbibliothek",
+      "link": "https://www.literaturhaus-rostock.de/junges-literaturhaus/kinder-und-jugendliteraturprojekte/vorlesezeit/",
+      "grund": "Einzeltermin nicht bestätigt (nur aus Regel „jeden Mittwoch 16 Uhr“ abgeleitet, Kalender der Stadtbibliothek nicht abrufbar); Laila hat am 03.12.2026 entschieden, nur Einzeltermine aus dem Veranstaltungskalender der Stadtbibliothek zu übernehmen.",
+      "lauf": "2026-12-10"
+    },
+    {
+      "titel": "Vorlesezeit (3–6 Jahre)",
+      "datum": "2026-12-30",
+      "ort": "Stadtbibliothek Rostock – Zentralbibliothek",
+      "link": "https://www.literaturhaus-rostock.de/junges-literaturhaus/kinder-und-jugendliteraturprojekte/vorlesezeit/",
+      "grund": "Einzeltermin nicht bestätigt (nur aus Regel „jeden Mittwoch 16 Uhr“ abgeleitet, Kalender der Stadtbibliothek nicht abrufbar); Laila hat am 03.12.2026 entschieden, nur Einzeltermine aus dem Veranstaltungskalender der Stadtbibliothek zu übernehmen.",
+      "lauf": "2026-12-10"
+    },
+    {
+      "titel": "Punsch & Plausch auf dem Weihnachtsmarkt",
+      "datum": "2026-12-16",
+      "ort": "Rostocker Weihnachtsmarkt – Kröpeliner Straße",
+      "link": "https://www.rostocker-weihnachtsmarkt.de/de/das-programm/",
+      "grund": "Steht laut Programmseite am 16.12. nicht im Programm (Punsch & Plausch nur donnerstags 10.12. und 17.12.) – Eintrag fehlerhaft (Kurzlauf 10.12.2026).",
+      "lauf": "2026-12-10"
     }
   ]
 }
