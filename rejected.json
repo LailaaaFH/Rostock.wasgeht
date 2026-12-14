@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-10",
+  "stand": "2026-12-14",
   "termine": [
     {
       "titel": "Kammerkonzert – Beethoven, Schumann",
@@ -104,6 +104,111 @@
       "link": "https://www.rostocker-weihnachtsmarkt.de/de/das-programm/",
       "grund": "Steht laut Programmseite am 16.12. nicht im Programm (Punsch & Plausch nur donnerstags 10.12. und 17.12.) – Eintrag fehlerhaft (Kurzlauf 10.12.2026).",
       "lauf": "2026-12-10"
+    },
+    {
+      "id": "2026-12-10-bunker-pub-quiz-bunker-rostock",
+      "titel": "Bunker-Pub-Quiz",
+      "datum": "2026-12-10",
+      "ort": "Bunker Rostock",
+      "link": "https://www.bunker-rostock.de/",
+      "grund": "von Laila abgelehnt",
+      "lauf": "2026-12-14"
+    },
+    {
+      "id": "2026-12-10-punsch-plausch-auf-dem-weihnac-rostocker-weihnachts",
+      "titel": "Punsch & Plausch auf dem Weihnachtsmarkt",
+      "datum": "2026-12-10",
+      "ort": "Rostocker Weihnachtsmarkt – Kröpeliner Straße",
+      "link": "https://www.rostocker-weihnachtsmarkt.de/de/das-programm/",
+      "grund": "von Laila abgelehnt – Notiz: kein konkreter Hinweis, auf den Link verweisen, Punsch&Plausch-Aufkleber abholen",
+      "lauf": "2026-12-14"
+    },
+    {
+      "id": "2026-12-11-basteln-workshop-nach-vorheriger-anmeldu-rostocker-weihnachts",
+      "titel": "Basteln – Workshop nach vorheriger Anmeldung",
+      "datum": "2026-12-11",
+      "ort": "Rostocker Weihnachtsmarkt – Kreativwerkstatt in der Weihnachtsschmiede, Neuer Markt",
+      "link": "https://www.rostocker-weihnachtsmarkt.de/de/das-programm/",
+      "grund": "von Laila abgelehnt",
+      "lauf": "2026-12-14"
+    },
+    {
+      "id": "2026-12-11-weihnachtsfeier-der-solidarischen-landwi-gemeinschaftsraum-an",
+      "titel": "Weihnachtsfeier der Solidarischen Landwirtschaft Rostock",
+      "datum": "2026-12-11",
+      "ort": "Gemeinschaftsraum „An den Polizeigärten“",
+      "link": "https://stadtgestalten.org/bunte-hoefe/unsere-weihnachtsfeier/",
+      "grund": "von Laila abgelehnt",
+      "lauf": "2026-12-14"
+    },
+    {
+      "id": "2026-12-14-fesseltreff-frictions-peter-weiss-haus-moe",
+      "titel": "Fesseltreff (Frictions)",
+      "datum": "2026-12-14",
+      "ort": "Peter-Weiss-Haus – Möckelsaal",
+      "link": "https://stadtgestalten.org/frictions/fesseltreff-6/",
+      "grund": "von Laila abgelehnt",
+      "lauf": "2026-12-14"
+    },
+    {
+      "id": "2026-12-17-praemierung-der-besten-kita-programme-rostocker-weihnachts",
+      "titel": "Prämierung der besten KITA-Programme",
+      "datum": "2026-12-17",
+      "ort": "Rostocker Weihnachtsmarkt – Weihnachtsschmiede, Neuer Markt",
+      "link": "https://www.rostocker-weihnachtsmarkt.de/de/das-programm/",
+      "grund": "von Laila abgelehnt",
+      "lauf": "2026-12-14"
+    },
+    {
+      "id": "2026-12-19-houserasten-letztes-mal-zwischenbau",
+      "titel": "Houserasten – letztes Mal",
+      "datum": "2026-12-19",
+      "ort": "Zwischenbau",
+      "link": "https://stage-life.de/houserasten-ticketshop/",
+      "grund": "von Laila abgelehnt – Notiz: ich finde hier auch nichts, bitte selbst noch einmal checken",
+      "lauf": "2026-12-14"
+    },
+    {
+      "id": "2026-12-24-christvesper-im-slueterhaus-slueterhaus-dierkow",
+      "titel": "Christvesper im Slüterhaus",
+      "datum": "2026-12-24",
+      "ort": "Slüterhaus Dierkow",
+      "link": "https://www.rgs-rostock.de/quartiersleben/dierkow/2026",
+      "grund": "von Laila abgelehnt",
+      "lauf": "2026-12-14"
+    },
+    {
+      "id": "2027-01-24-reinigen-der-rostocker-denkste-max-samuel-haus",
+      "titel": "Reinigen der Rostocker Denksteine (Mitmach-Aktion)",
+      "datum": "2027-01-24",
+      "ort": "Max-Samuel-Haus",
+      "link": "https://max-samuel-haus.de/events/reinigen-der-rostocker-denksteine/",
+      "grund": "von Laila abgelehnt",
+      "lauf": "2026-12-14"
+    },
+    {
+      "titel": "BEST OF POETRY SLAM – Kampf der Künste",
+      "datum": "2027-04-03",
+      "ort": "Volkstheater Rostock",
+      "link": "https://mauclub.de/events/best-of-poetry-slam4/",
+      "grund": "Dublette (zusammengeführt mit Index 83)",
+      "lauf": "2026-12-14"
+    },
+    {
+      "titel": "Weihnachtsfeier der Lebensschule",
+      "datum": "2026-12-16",
+      "ort": "Adventgemeinde Rostock Zentrum",
+      "link": "https://stadtgestalten.org/die-lebensschule-ein-forum-zum-menschsein/weihnachtsfeier/",
+      "grund": "Dublette (bereits in events.json)",
+      "lauf": "2026-12-14"
+    },
+    {
+      "titel": "Zuhörplatz (mit Medienhilfe) im Warnow Park",
+      "datum": "2027-01-21",
+      "ort": "Warnow Park (Lütten Klein)",
+      "link": "https://stadtgestalten.org/zuhoerplatz-rostock/zuhoerplatz-mit-medienhilfe-im-warnow-park-5/",
+      "grund": "Dublette (in bestehender Serie enthalten)",
+      "lauf": "2026-12-14"
     }
   ]
 }
