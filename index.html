@@ -232,6 +232,40 @@ footer .logo b{color:var(--brick)}
 .fnote{font-size:.82rem;line-height:1.45;opacity:.8;margin:.4rem 0}.fnote a{color:inherit}
 #contactForm textarea{width:100%;font:inherit;padding:.55rem .6rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical}
 #kontakt{margin-top:18px}
+
+/* Karte */
+.mh1 span{color:var(--griffin)}
+@media (max-width:560px){#viewMap .yhero .wrap{padding-block:16px 20px;gap:8px}#viewMap .yhero h1{font-size:2.6rem}#viewMap .ytools{padding-top:12px}}
+.locbtn{font:inherit;font-weight:700;font-size:.92rem;background:var(--brick-fill);color:var(--on-brick);border:0;border-radius:999px;padding:8px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.locbtn[aria-pressed="true"]{background:var(--harbor);color:var(--harbor-ink)}
+.locbtn svg{flex:0 0 auto}
+.locnote{font-size:.82rem;color:var(--muted);margin:4px 0 12px}
+.map{height:min(68vh,580px);min-height:340px;border-radius:var(--radius);border:1px solid var(--line);background:var(--chip);z-index:0}
+.mappin{background:none;border:0}
+.mappin svg{display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.medot{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)}
+.leaflet-container{font:inherit}
+.leaflet-popup-content{margin:12px 14px;font-size:.9rem;line-height:1.4;min-width:220px}
+.pop h4{margin:0 0 2px;font-size:1rem}
+.pop .addr{color:#58687a;font-size:.8rem;margin-bottom:8px}
+.pop ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pop li{border-left:4px solid var(--c);padding-left:8px}
+.pop li small{display:block;color:#58687a;font-family:var(--font-mono);font-size:.72rem}
+.leaflet-container .pop a{color:#0f1f2e}
+.mlist{display:grid;gap:0;margin:22px 0 56px;border-top:3px solid var(--brick-fill)}
+.mven{border-bottom:1px solid var(--line);padding:14px 0}
+.mven > button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:baseline;width:100%}
+.mven > button b{font-size:1.05rem}
+.mven > button:hover b{text-decoration:underline;text-underline-offset:3px}
+.mven .km{margin-left:auto;font-family:var(--font-mono);font-size:.85rem;color:var(--brick);white-space:nowrap}
+.mven .vdist{color:var(--muted);font-size:.85rem}
+.mven ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.mven li{display:flex;gap:10px;align-items:baseline;font-size:.92rem}
+.mven li time{font-family:var(--font-mono);font-size:.8rem;color:var(--brick);min-width:86px;font-variant-numeric:tabular-nums}
+.mven li .cat{margin-left:auto}
+.mven li a{color:inherit}
+.mhint{color:var(--muted);font-size:.88rem;margin:18px 0 6px}
+@media (max-width:560px){.mven li{flex-wrap:wrap}.mven li .cat{margin-left:0}.mven li time{min-width:0}}
 </style>
 </head>
 <body>
@@ -242,6 +276,7 @@ footer .logo b{color:var(--brick)}
     <nav class="nav" aria-label="Hauptnavigation">
       <a href="#kalender" id="navWeek">Diese Woche</a>
       <a href="#jahr" id="navYear">Jahreskalender</a>
+      <a href="#karte" id="navMap">Karte</a>
       <a href="#stadtteile">Stadtteile</a>
       <a class="cta" href="#eintragen">Termin eintragen</a>
     </nav>
@@ -278,6 +313,34 @@ footer .logo b{color:var(--brick)}
     </div>
     <div class="notice"><i>Testphase</i> Wir füllen den Kalender gerade. Alle Angaben ohne Gewähr – im Zweifel beim Veranstalter nachsehen.</div>
     <div class="months" id="months"></div>
+  </div>
+</main>
+
+<main id="viewMap" hidden>
+  <section class="yhero">
+    <div class="wrap">
+      <div class="eyebrow">Karte · Events in deiner Nähe</div>
+      <h1 class="mh1">Was geht <span>um dich rum?</span></h1>
+      <p>Jede Nadel ist ein Ort, an dem etwas los ist, in der Farbe der Kategorie. Tippe drauf für die Termine.</p>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="ytools">
+      <div class="trow">
+        <div class="seg" role="group" aria-label="Zeitraum" id="mwhen">
+          <button type="button" data-w="0" aria-pressed="true">Heute</button>
+          <button type="button" data-w="1" aria-pressed="false">Morgen</button>
+          <button type="button" data-w="7" aria-pressed="false">7 Tage</button>
+          <button type="button" data-w="30" aria-pressed="false">30 Tage</button>
+        </div>
+        <button type="button" class="locbtn" id="locBtn" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Was ist in meiner Nähe?</span></button>
+        <span class="ycount" id="mcount"></span>
+      </div>
+      <div class="trow"><span class="tlabel">Kategorie</span><div class="chips" id="mcats" role="group" aria-label="Kategorie"></div></div>
+    </div>
+    <p class="locnote" id="locNote">Freiwillig: Dein Standort wird nur in deinem Browser verwendet, um Entfernungen zu berechnen. Er wird nicht an uns gesendet und nicht gespeichert.</p>
+    <div id="map" class="map" role="region" aria-label="Karte mit Veranstaltungsorten"></div>
+    <div class="mlist" id="mlist" aria-live="polite"></div>
   </div>
 </main>
 
@@ -369,6 +432,7 @@ footer .logo b{color:var(--brick)}
     <nav aria-label="Rechtliches">
       <a href="#kalender">Diese Woche</a>
       <a href="#jahr">Jahreskalender</a>
+      <a href="#karte">Karte</a>
       <a href="#eintragen">Für Veranstalter</a>
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
@@ -436,14 +500,16 @@ footer .logo b{color:var(--brick)}
     (e.zusatzdaten||[]).forEach(function(z){var d=iso(z);if(d&&!out.some(function(o){return +o===+d}))out.push(d)});
     return out;
   }
+  var ORTE={};
   function loadEvents(){
-    return fetch("events.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(data){
+    var orte=fetch("orte.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(o){ORTE=o||{}}).catch(function(){});
+    return orte.then(function(){return fetch("events.json",{cache:"no-store"})}).then(function(r){return r.json()}).then(function(data){
       (data.events||[]).forEach(function(e){
         if(e.status==="rot"||e.abgesagt)return;
         if(e.status!=="gruen"&&!TEST)return;
         var s=iso(e.datum), en=iso(e.datum_bis)||s;
         var base={t:e.beginn||(e.datum_bis?"ganztägig":"Uhrzeit folgt"),title:e.titel,venue:e.ort||"",dist:distOf(e),cat:catOf(e),
-          price:priceOf(e),stop:"",link:e.link||"",text:e.kurztext||"",gelb:e.status!=="gruen",
+          price:priceOf(e),stop:"",link:e.link||"",geo:(e.adresse||"").trim()||(e.ort||"").trim(),addr:e.adresse||"",text:e.kurztext||"",gelb:e.status!=="gruen",
           hl:!!e.datum_bis||/festival/i.test(e.unterkategorie||""),range:e.datum_bis?fmtRange(s,en):"",s:s};
         base.sub=subOf(e,base.cat);base.sub.forEach(function(x){SEEN[base.cat+":"+x]=1});
         if(DISTRICTS.indexOf(base.dist)<0)DISTRICTS.push(base.dist);
@@ -746,14 +812,156 @@ footer .logo b{color:var(--brick)}
   $("yq").addEventListener("input",function(){yf.q=this.value.trim().toLowerCase();renderMonths()});
   $("ycount").addEventListener("click",function(ev){if(ev.target.id==="yreset"){yf.cat={};yf.sub={};yf.free=false;yf.dist={};yf.q="";$("yq").value="";renderMonths()}});
 
+  /* ---------- Karte ----------
+     Leaflet (lokal unter vendor/leaflet) und die Kartenbilder von OpenStreetMap werden erst
+     geladen, wenn jemand den Reiter "Karte" öffnet. Der Standort wird nur nach Klick abgefragt
+     und bleibt im Browser (nur zum Rechnen der Entfernung). */
+  var mf={cat:{},sub:{},free:false,when:0}, MAP=null, LAYER=null, ME=null, MEACC=null, PINS={}, leafletP=null;
+  var ROSTOCK=[54.0887,12.1405];
+  function loadLeaflet(){
+    if(leafletP)return leafletP;
+    leafletP=new Promise(function(res,rej){
+      var l=document.createElement("link");l.rel="stylesheet";l.href="vendor/leaflet/leaflet.css";document.head.appendChild(l);
+      var sc=document.createElement("script");sc.src="vendor/leaflet/leaflet.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);
+    });
+    return leafletP;
+  }
+  function pinIcon(color,n){
+    var inner=n>1?'<circle cx="15" cy="14" r="8.5" fill="#fff"/><text x="15" y="18" text-anchor="middle" font-size="'+(n>9?10:12)+'" font-weight="700" font-family="Instrument Sans,Arial,sans-serif" fill="'+color+'">'+(n>99?"99+":n)+'</text>'
+      :'<circle cx="15" cy="14" r="5" fill="#fff"/>';
+    return L.divIcon({className:"mappin",iconSize:[30,40],iconAnchor:[15,39],popupAnchor:[0,-34],
+      html:'<svg width="30" height="40" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 39S28 24.5 28 14A13 13 0 0 0 2 14C2 24.5 15 39 15 39z" fill="'+color+'" stroke="#fff" stroke-width="2"/>'+inner+'</svg>'});
+  }
+  function km(a,b){
+    var R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r;
+    var x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)*Math.sin(dn/2);
+    return 2*R*Math.asin(Math.sqrt(x));
+  }
+  function fmtKm(d){return d<1?Math.round(d*1000/50)*50+" m":(d<10?d.toFixed(1).replace(".",","):Math.round(d))+" km"}
+  function mapEvents(){
+    var from=today, to=new Date(today);
+    if(mf.when===1){from=dateFor(1);to=dateFor(1)}
+    else if(mf.when>1)to=dateFor(mf.when-1);
+    var seen={};
+    return OCC.filter(function(e){
+      if(e.date<from||e.date>to)return false;
+      if(!catOk(mf,e))return false;
+      var k=e.title+"|"+(mf.when>1?"":key(e.date));
+      if(seen[k])return false;seen[k]=1;return true;
+    }).sort(function(a,b){return a.date-b.date||(a.t<b.t?-1:1)});
+  }
+  function groups(){
+    var by={}, out=[];
+    mapEvents().forEach(function(e){
+      var g=by[e.geo];
+      if(!g){g=by[e.geo]={key:e.geo,venue:e.venue,addr:e.addr,dist:e.dist,ev:[],pos:ORTE[e.geo]?[ORTE[e.geo].lat,ORTE[e.geo].lon]:null};out.push(g)}
+      g.ev.push(e);
+    });
+    out.forEach(function(g){
+      var c={};g.ev.forEach(function(e){c[e.cat]=(c[e.cat]||0)+1});
+      g.cat=Object.keys(c).sort(function(a,b){return c[b]-c[a]})[0];
+      g.km=ME&&g.pos?km(ME,g.pos):null;
+    });
+    out.sort(function(a,b){
+      if(!!a.pos!==!!b.pos)return a.pos?-1:1;
+      if(a.km!=null&&b.km!=null)return a.km-b.km;
+      return a.ev[0].date-b.ev[0].date||a.venue.localeCompare(b.venue,"de");
+    });
+    return out;
+  }
+  function when(e){
+    var d=e.date, lbl=+d===+today?"Heute":+d===+dateFor(1)?"Morgen":DOW[d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+".";
+    return lbl+(e.t&&e.t!=="Uhrzeit folgt"?", "+(e.t==="ganztägig"?"ganztägig":e.t):"");
+  }
+  function evLink(e){return e.link?'<a href="'+esc(e.link)+'" target="_blank" rel="noopener">'+esc(e.title)+'</a>':esc(e.title)}
+  function popHTML(g){
+    var show=g.ev.slice(0,6);
+    return '<div class="pop"><h4>'+esc(g.venue)+'</h4><div class="addr">'+esc(g.addr||g.dist)+(g.km!=null?' · '+fmtKm(g.km)+' entfernt':'')+'</div><ul>'+
+      show.map(function(e){return '<li style="--c:'+CATS[e.cat]+'"><small>'+esc(when(e))+' · '+e.cat+'</small>'+evLink(e)+'</li>'}).join("")+'</ul>'+
+      (g.ev.length>6?'<div class="addr" style="margin:8px 0 0">+ '+(g.ev.length-6)+' weitere, siehe Liste unter der Karte</div>':'')+'</div>';
+  }
+  function renderMapTools(){
+    $("mcats").innerHTML=catChips(mf);
+    [].forEach.call($("mwhen").querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",String(+b.dataset.w===mf.when))});
+  }
+  function renderMap(fit){
+    renderMapTools();
+    var gs=groups(), onMap=gs.filter(function(g){return g.pos}), n=0;
+    gs.forEach(function(g){n+=g.ev.length});
+    var span=mf.when===0?"heute":mf.when===1?"morgen":"in den nächsten "+mf.when+" Tagen";
+    $("mcount").textContent=n+(n===1?" Termin ":" Termine ")+span+" an "+gs.length+(gs.length===1?" Ort":" Orten");
+    if(MAP){
+      LAYER.clearLayers();PINS={};
+      onMap.forEach(function(g){
+        var m=L.marker(g.pos,{icon:pinIcon(CATS[g.cat],g.ev.length),title:g.venue,riseOnHover:true}).bindPopup(popHTML(g),{maxWidth:300,autoPanPadding:[20,20]});
+        m.addTo(LAYER);PINS[g.key]=m;
+      });
+      if(fit&&!ME&&onMap.length){MAP.fitBounds(L.latLngBounds(onMap.map(function(g){return g.pos})),{padding:[40,40],maxZoom:15})}
+    }
+    var html="";
+    if(!gs.length)html='<p class="mhint">'+(catActive(mf)?'Zu deinen Filtern ist in diesem Zeitraum nichts eingetragen. Probier einen längeren Zeitraum oder eine andere Kategorie.':'In diesem Zeitraum ist noch nichts eingetragen. Probier „7 Tage“ oder „30 Tage“.')+'</p>';
+    var noPos=false;
+    gs.forEach(function(g){
+      if(!g.pos&&!noPos){noPos=true;html+='<p class="mhint">Diese Orte sind noch nicht auf der Karte:</p>'}
+      html+='<div class="mven"><button type="button" data-geo="'+esc(g.key)+'"'+(g.pos?'':' disabled')+'><b>'+esc(g.venue)+'</b><span class="vdist">'+esc(g.dist)+'</span>'+(g.km!=null?'<span class="km">'+fmtKm(g.km)+'</span>':'')+'</button><ul>'+
+        g.ev.map(function(e){return '<li><time>'+esc(when(e))+'</time><span>'+evLink(e)+'</span><span class="cat" style="--c:'+CATS[e.cat]+'">'+e.cat+'</span></li>'}).join("")+'</ul></div>';
+    });
+    $("mlist").innerHTML=html;
+  }
+  function openMap(){
+    renderMap(false);
+    loadLeaflet().then(function(){
+      if(!MAP){
+        MAP=L.map("map",{scrollWheelZoom:false,tap:true}).setView(ROSTOCK,12);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,
+          attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende'}).addTo(MAP);
+        MAP.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+        LAYER=L.layerGroup().addTo(MAP);
+        renderMap(true);
+      }else{MAP.invalidateSize();renderMap(false)}
+    }).catch(function(){$("map").innerHTML='<p class="mhint" style="padding:16px">Die Karte konnte gerade nicht geladen werden. Die Liste unten funktioniert trotzdem.</p>'});
+  }
+  function locate(){
+    var btn=$("locBtn"), lbl=btn.querySelector("span");
+    if(!navigator.geolocation){$("locNote").textContent="Dein Browser kann den Standort leider nicht bestimmen.";return}
+    lbl.textContent="Suche Standort …";
+    navigator.geolocation.getCurrentPosition(function(p){
+      ME=[p.coords.latitude,p.coords.longitude];
+      btn.setAttribute("aria-pressed","true");lbl.textContent="Standort aktualisieren";
+      $("locNote").textContent="Du siehst jetzt die Orte nach Entfernung sortiert. Dein Standort bleibt in deinem Browser und wird nicht gespeichert.";
+      if(MAP){
+        if(MEACC)MAP.removeLayer(MEACC);
+        MEACC=L.layerGroup([L.circle(ME,{radius:Math.min(p.coords.accuracy||0,2000),color:"#1a73e8",weight:1,fillOpacity:.08}),
+          L.marker(ME,{icon:L.divIcon({className:"",html:'<div class="medot"></div>',iconSize:[18,18],iconAnchor:[9,9]}),title:"Du bist hier",zIndexOffset:1000})]).addTo(MAP);
+        var near=groups().filter(function(g){return g.pos&&g.km<3}).map(function(g){return g.pos});
+        if(near.length)MAP.fitBounds(L.latLngBounds(near.concat([ME])),{padding:[40,40],maxZoom:16});else MAP.setView(ME,14);
+      }
+      renderMap(false);
+    },function(err){
+      lbl.textContent="Was ist in meiner Nähe?";
+      $("locNote").textContent=err.code===1?"Du hast den Standort nicht freigegeben. Das ist völlig okay, die Karte funktioniert auch so. Du kannst es in den Einstellungen deines Browsers jederzeit ändern.":"Der Standort konnte gerade nicht bestimmt werden. Versuch es gleich noch einmal.";
+    },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+  }
+  $("mcats").addEventListener("click",function(ev){if(catClick(mf,ev))renderMap(true)});
+  $("mwhen").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;mf.when=+b.dataset.w;renderMap(true)});
+  $("locBtn").addEventListener("click",locate);
+  $("mlist").addEventListener("click",function(ev){
+    var b=ev.target.closest("button[data-geo]");if(!b||!MAP)return;
+    var m=PINS[b.dataset.geo];if(!m)return;
+    $("map").scrollIntoView({behavior:"smooth",block:"center"});
+    MAP.setView(m.getLatLng(),Math.max(MAP.getZoom(),16));m.openPopup();
+  });
+
   /* ---------- Ansichten ---------- */
   function route(){
-    var h=location.hash.slice(1), y=h==="jahr";
-    $("viewYear").hidden=!y;$("viewHome").hidden=y;
+    var h=location.hash.slice(1), y=h==="jahr", k=h==="karte";
+    $("viewYear").hidden=!y;$("viewMap").hidden=!k;$("viewHome").hidden=y||k;
     $("navYear").setAttribute("aria-current",y?"page":"false");
-    $("navWeek").setAttribute("aria-current",y?"false":"page");
+    $("navMap").setAttribute("aria-current",k?"page":"false");
+    $("navWeek").setAttribute("aria-current",y||k?"false":"page");
     measure();
     if(y){renderYear();measure();goMonth(0)}
+    else if(k){window.scrollTo(0,0);openMap()}
     else if(h){var el=document.getElementById(h);if(el)el.scrollIntoView()}
     else window.scrollTo(0,0);
   }
