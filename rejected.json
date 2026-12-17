@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-14",
+  "stand": "2026-12-17",
   "termine": [
     {
       "titel": "Kammerkonzert – Beethoven, Schumann",
@@ -160,15 +160,6 @@
       "lauf": "2026-12-14"
     },
     {
-      "id": "2026-12-19-houserasten-letztes-mal-zwischenbau",
-      "titel": "Houserasten – letztes Mal",
-      "datum": "2026-12-19",
-      "ort": "Zwischenbau",
-      "link": "https://stage-life.de/houserasten-ticketshop/",
-      "grund": "von Laila abgelehnt – Notiz: ich finde hier auch nichts, bitte selbst noch einmal checken",
-      "lauf": "2026-12-14"
-    },
-    {
       "id": "2026-12-24-christvesper-im-slueterhaus-slueterhaus-dierkow",
       "titel": "Christvesper im Slüterhaus",
       "datum": "2026-12-24",
@@ -209,6 +200,14 @@
       "link": "https://stadtgestalten.org/zuhoerplatz-rostock/zuhoerplatz-mit-medienhilfe-im-warnow-park-5/",
       "grund": "Dublette (in bestehender Serie enthalten)",
       "lauf": "2026-12-14"
+    },
+    {
+      "titel": "Vorweisungen aus der Zoologischen Sammlung: Was die Gene kleiner Krebse über ihre Evolution verraten",
+      "datum": "2027-01-05",
+      "ort": null,
+      "link": "https://www.uni-rostock.de/universitaet/kommunikation-und-aktuelles/presse-und-kommunikationsstelle/veranstaltungskalender/",
+      "grund": "unvollständig (Ort fehlt) – bei vollständigen Angaben im nächsten Lauf neu einreichen",
+      "lauf": "2026-12-17"
     }
   ]
 }
