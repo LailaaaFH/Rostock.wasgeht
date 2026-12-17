@@ -440,7 +440,12 @@ footer .logo b{color:var(--brick)}
   var MON=["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."];
   var MONL=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
 
-  var state={day:0,cat:null,dist:null,q:""};
+  var state={day:0,cat:{},dist:{},q:""};
+  /* Mehrfachauswahl: innerhalb einer Gruppe ODER, zwischen Gruppen UND */
+  function any(set){for(var k in set)return true;return false}
+  function ok(set,v){return !any(set)||!!set[v]}
+  function toggle(set,v){if(!v){for(var k in set)delete set[k]}else if(set[v])delete set[v];else set[v]=1}
+  function names(set){return Object.keys(set).join(", ")}
   var today=new Date(); today.setHours(0,0,0,0);
   function dateFor(o){var d=new Date(today);d.setDate(d.getDate()+o);return d}
   function dayName(o){return o===0?"Heute":o===1?"Morgen":DOWL[dateFor(o).getDay()]}
@@ -452,8 +457,8 @@ footer .logo b{color:var(--brick)}
 
   function matches(e,ignore){
     if(ignore!=="day"&&e.d!==state.day)return false;
-    if(ignore!=="cat"&&state.cat&&e.cat!==state.cat)return false;
-    if(ignore!=="dist"&&state.dist&&e.dist!==state.dist)return false;
+    if(ignore!=="cat"&&!ok(state.cat,e.cat))return false;
+    if(ignore!=="dist"&&!ok(state.dist,e.dist))return false;
     if(state.q){var h=(e.title+" "+e.venue+" "+e.dist+" "+e.cat).toLowerCase();if(h.indexOf(state.q)<0)return false}
     return true;
   }
@@ -470,17 +475,17 @@ footer .logo b{color:var(--brick)}
     $("days").innerHTML=html;
   }
   function renderCats(){
-    var html='<button class="chip" type="button" data-c="" aria-pressed="'+(!state.cat)+'">Alles</button>';
+    var html='<button class="chip" type="button" data-c="" aria-pressed="'+(!any(state.cat))+'">Alles</button>';
     Object.keys(CATS).forEach(function(c){
-      html+='<button class="chip" type="button" data-c="'+c+'" aria-pressed="'+(state.cat===c)+'" style="--c:'+CATS[c]+'"><span class="dot"></span>'+c+'</button>';
+      html+='<button class="chip" type="button" data-c="'+c+'" aria-pressed="'+!!state.cat[c]+'" style="--c:'+CATS[c]+'"><span class="dot"></span>'+c+'</button>';
     });
     $("cats").innerHTML=html;
   }
   function renderDistricts(){
-    var html='<button class="district" type="button" data-s="" aria-pressed="'+(!state.dist)+'"><span>Ganz Rostock</span><span>'+EVENTS.filter(function(e){return matches(e,"dist")}).length+'</span></button>';
+    var html='<button class="district" type="button" data-s="" aria-pressed="'+(!any(state.dist))+'"><span>Ganz Rostock</span><span>'+EVENTS.filter(function(e){return matches(e,"dist")}).length+'</span></button>';
     DISTRICTS.forEach(function(s){
       var n=EVENTS.filter(function(e){return e.dist===s&&matches(e,"dist")}).length;
-      html+='<button class="district" type="button" data-s="'+s+'" aria-pressed="'+(state.dist===s)+'"><span>'+s+'</span><span>'+n+'</span></button>';
+      html+='<button class="district" type="button" data-s="'+s+'" aria-pressed="'+!!state.dist[s]+'"><span>'+s+'</span><span>'+n+'</span></button>';
     });
     $("districts").innerHTML=html;
   }
@@ -489,16 +494,16 @@ footer .logo b{color:var(--brick)}
     var d=dateFor(state.day);
     $("listHead").textContent=dayName(state.day)+", "+d.getDate()+". "+MON[d.getMonth()];
     $("heroWhen").textContent=state.day===0?"heute":state.day===1?"morgen":"am "+DOWL[d.getDay()];
-    $("result").textContent=items.length+(items.length===1?" Termin":" Termine")+(state.dist?" in "+state.dist:"");
+    $("result").textContent=items.length+(items.length===1?" Termin":" Termine")+(any(state.dist)?" in "+names(state.dist):"");
     if(!items.length){
       var from=dateFor(state.day), seenT={}, up=OCC.filter(function(e){
         if(e.date<=from)return false;
-        if(state.cat&&e.cat!==state.cat)return false;
-        if(state.dist&&e.dist!==state.dist)return false;
+        if(!ok(state.cat,e.cat))return false;
+        if(!ok(state.dist,e.dist))return false;
         if(state.q&&(e.title+" "+e.venue+" "+e.dist+" "+e.cat).toLowerCase().indexOf(state.q)<0)return false;
         if(seenT[e.title])return false; seenT[e.title]=1; return true;
       }).sort(function(a,b){return a.date-b.date}).slice(0,6);
-      var head=(state.cat||state.dist||state.q)?'An diesem Tag passt nichts zu deinen Filtern. <button type="button" id="reset">Filter zurücksetzen</button>':'An diesem Tag ist noch nichts eingetragen.';
+      var head=(any(state.cat)||any(state.dist)||state.q)?'An diesem Tag passt nichts zu deinen Filtern. <button type="button" id="reset">Filter zurücksetzen</button>':'An diesem Tag ist noch nichts eingetragen.';
       $("list").innerHTML='<div class="empty">'+head+'</div>'+(up.length?'<h3 class="soon">Demnächst in Rostock</h3>'+up.map(function(e){
         var d=e.date, lbl=DOW[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.';
         return '<article class="ev'+(e.gelb?' pending':'')+'"><time>'+lbl+'</time><div><h3>'+titleHTML(e)+'</h3>'+
@@ -524,9 +529,9 @@ footer .logo b{color:var(--brick)}
   function render(){renderDays();renderCats();renderDistricts();renderList()}
 
   $("days").addEventListener("click",function(ev){var b=ev.target.closest(".day");if(!b)return;state.day=+b.dataset.o;render()});
-  $("cats").addEventListener("click",function(ev){var b=ev.target.closest(".chip");if(!b)return;state.cat=b.dataset.c||null;render()});
-  $("districts").addEventListener("click",function(ev){var b=ev.target.closest(".district");if(!b)return;state.dist=b.dataset.s||null;render()});
-  $("list").addEventListener("click",function(ev){if(ev.target.id==="reset"){state.cat=null;state.dist=null;state.q="";$("q").value="";render()}});
+  $("cats").addEventListener("click",function(ev){var b=ev.target.closest(".chip");if(!b)return;toggle(state.cat,b.dataset.c);render()});
+  $("districts").addEventListener("click",function(ev){var b=ev.target.closest(".district");if(!b)return;toggle(state.dist,b.dataset.s);render()});
+  $("list").addEventListener("click",function(ev){if(ev.target.id==="reset"){state.cat={};state.dist={};state.q="";$("q").value="";render()}});
   $("q").addEventListener("input",function(){state.q=this.value.trim().toLowerCase();render()});
   $("searchForm").addEventListener("submit",function(e){e.preventDefault()});
 
@@ -549,16 +554,16 @@ footer .logo b{color:var(--brick)}
   var MSHORT=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
   var NM=24, yData={}, sel={}, curM=0;
   function ym(i){var d=new Date(today.getFullYear(),today.getMonth()+i,1);return [d.getFullYear(),d.getMonth()]}
-  var yf={cat:null,dist:null,q:"",mode:"monate"};
+  var yf={cat:{},dist:{},q:"",mode:"monate"};
   try{var sm=localStorage.getItem("rw-mode");if(sm==="liste")yf.mode="liste"}catch(e){}
   function pass(e){
-    if(yf.cat&&e.cat!==yf.cat)return false;
-    if(yf.dist&&e.dist!==yf.dist)return false;
+    if(!ok(yf.cat,e.cat))return false;
+    if(!ok(yf.dist,e.dist))return false;
     if(yf.q&&(e.title+" "+e.venue+" "+e.dist+" "+e.cat).toLowerCase().indexOf(yf.q)<0)return false;
     return true;
   }
   function fl(k){return (yData[k]||[]).filter(pass)}
-  function filtered(){return yf.cat||yf.dist||yf.q}
+  function filtered(){return any(yf.cat)||any(yf.dist)||yf.q}
   function key(d){return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()}
   function nthWd(Y,m,wd,n){var d=new Date(Y,m,1);while(d.getDay()!==wd)d.setDate(d.getDate()+1);d.setDate(d.getDate()+7*(n-1));return d}
   function lastWd(Y,m,wd){var d=new Date(Y,m+1,0);while(d.getDay()!==wd)d.setDate(d.getDate()-1);return d}
@@ -630,10 +635,10 @@ footer .logo b{color:var(--brick)}
   function renderYTools(){
     $("modeMonth").setAttribute("aria-pressed",String(yf.mode==="monate"));
     $("modeList").setAttribute("aria-pressed",String(yf.mode==="liste"));
-    $("ycats").innerHTML='<button class="chip" type="button" data-c="" aria-pressed="'+(!yf.cat)+'">Alles</button>'+
-      Object.keys(CATS).map(function(c){return '<button class="chip" type="button" data-c="'+c+'" aria-pressed="'+(yf.cat===c)+'" style="--c:'+CATS[c]+'"><span class="dot"></span>'+c+'</button>'}).join("");
-    $("ydists").innerHTML='<button class="chip" type="button" data-s="" aria-pressed="'+(!yf.dist)+'">Ganz Rostock</button>'+
-      DISTRICTS.map(function(s){return '<button class="chip" type="button" data-s="'+s+'" aria-pressed="'+(yf.dist===s)+'">'+s+'</button>'}).join("");
+    $("ycats").innerHTML='<button class="chip" type="button" data-c="" aria-pressed="'+(!any(yf.cat))+'">Alles</button>'+
+      Object.keys(CATS).map(function(c){return '<button class="chip" type="button" data-c="'+c+'" aria-pressed="'+!!yf.cat[c]+'" style="--c:'+CATS[c]+'"><span class="dot"></span>'+c+'</button>'}).join("");
+    $("ydists").innerHTML='<button class="chip" type="button" data-s="" aria-pressed="'+(!any(yf.dist))+'">Ganz Rostock</button>'+
+      DISTRICTS.map(function(s){return '<button class="chip" type="button" data-s="'+s+'" aria-pressed="'+!!yf.dist[s]+'">'+s+'</button>'}).join("");
   }
   function renderMonths(){
     var html="", n=0, asList=yf.mode==="liste";
@@ -687,10 +692,10 @@ footer .logo b{color:var(--brick)}
   }
   $("modeMonth").addEventListener("click",function(){setMode("monate")});
   $("modeList").addEventListener("click",function(){setMode("liste")});
-  $("ycats").addEventListener("click",function(ev){var b=ev.target.closest(".chip");if(!b)return;yf.cat=b.dataset.c||null;renderMonths()});
-  $("ydists").addEventListener("click",function(ev){var b=ev.target.closest(".chip");if(!b)return;yf.dist=b.dataset.s||null;renderMonths()});
+  $("ycats").addEventListener("click",function(ev){var b=ev.target.closest(".chip");if(!b)return;toggle(yf.cat,b.dataset.c);renderMonths()});
+  $("ydists").addEventListener("click",function(ev){var b=ev.target.closest(".chip");if(!b)return;toggle(yf.dist,b.dataset.s);renderMonths()});
   $("yq").addEventListener("input",function(){yf.q=this.value.trim().toLowerCase();renderMonths()});
-  $("ycount").addEventListener("click",function(ev){if(ev.target.id==="yreset"){yf.cat=null;yf.dist=null;yf.q="";$("yq").value="";renderMonths()}});
+  $("ycount").addEventListener("click",function(ev){if(ev.target.id==="yreset"){yf.cat={};yf.dist={};yf.q="";$("yq").value="";renderMonths()}});
 
   /* ---------- Ansichten ---------- */
   function route(){
