@@ -92,6 +92,11 @@ h2::after{content:".";color:var(--brick)}
 .chip .dot{width:9px;height:9px;border-radius:2px;background:var(--c,var(--muted))}
 .chip[aria-pressed="true"]{background:var(--brick-fill);color:var(--on-brick);border-color:var(--brick-fill)}
 .chip[aria-pressed="true"] .dot{outline:2px solid var(--on-brick)}
+.chip .caret{font-size:.7rem;opacity:.75;margin-left:-2px}
+.chip.free{border-style:dashed}
+.subrow{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-left:4px solid var(--c);background:var(--chip);border-radius:8px}
+.sublabel{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.chip.sub{font-size:.82rem;padding:4px 10px}
 
 /* Terminliste */
 .list{display:grid;gap:0;border-top:3px solid var(--brick-fill)}
@@ -374,9 +379,24 @@ footer .logo b{color:var(--brick)}
 <script>
 (function(){
   var CATS={
-    Musik:"#2f7dd1", Bühne:"#b23a2a", Kino:"#7a4bc2", Kunst:"#c2861a",
-    Party:"#d0367a", Familie:"#2e9a6a", Draußen:"#1b8fa0", Markt:"#8a6a3a", Sport:"#ef6c00"
+    Bühne:"#b23a2a", Draußen:"#1b8fa0", Familie:"#2e9a6a", Kino:"#7a4bc2", Kunst:"#c2861a",
+    Markt:"#8a6a3a", Musik:"#2f7dd1", Party:"#d0367a", Sport:"#ef6c00"
   };
+  // Unterfilter: erscheinen, sobald die Kategorie angetippt ist (alphabetisch)
+  var SEEN={}; // nur Unterfilter zeigen, zu denen es Termine gibt
+  var SUBS={
+    Bühne:[["Comedy & Kabarett",/comedy|kabarett|krimidinner|show|slam/],["Kindertheater",/kindertheater|puppen|märchen/],
+      ["Lesung",/lesung|buch/],["Musical, Oper & Tanz",/musical|oper|ballett|tanz|musiktheater/],["Theater",/(^|\s)theater|schauspiel|gastspiel|bühnenprogramm/]],
+    Musik:[["Elektro & Techno",/techno|house|trance|elektro|electro|ebm|drum/],["Hip-Hop",/hip-hop|hiphop|rap/],
+      ["Jazz & Swing",/jazz|swing|big ?band/],["Klassik & Chor",/klassik|neue musik|chor|vokal|orgel|a cappella|filmmusik/],
+      ["Pop & Schlager",/pop|schlager|chanson|liedermacher/],["Rock, Punk & Metal",/rock|punk|metal|ska|hardcore|indie/]]
+  };
+  SUBS.Party=SUBS.Musik.filter(function(x){return !/Klassik|Jazz/.test(x[0])});
+  function subOf(e,cat){
+    var l=SUBS[cat];if(!l)return [];
+    var u=(cat==="Musik"||cat==="Party"?(e.musikrichtung||""):((e.unterkategorie||"")+" "+(e.titel||""))).toLowerCase();
+    return l.filter(function(x){return x[1].test(u)}).map(function(x){return x[0]});
+  }
   // Termine kommen aus events.json (gepflegt vom Gremium). Auf der Seite nur status "gruen";
   // mit ?test=1 in der Adresse werden auch gelbe Termine angezeigt (markiert).
   var TEST=/[?&]test=1(&|$)/.test(location.search);
@@ -404,7 +424,7 @@ footer .logo b{color:var(--brick)}
     if(/KTV|Kröpeliner-Tor/.test(d))return "KTV";
     return d||"Rostock";
   }
-  function priceOf(e){var p=e.preis||"";return /kostenlos/i.test(p)?"frei":(p||"")}
+  function priceOf(e){var p=e.preis||"";return /kostenlos|eintritt frei|^frei$/i.test(p)?"frei":(p||"")}
   function occurrences(e){
     var s=iso(e.datum), en=iso(e.datum_bis)||s, out=[];
     if(!s)return out;
@@ -425,6 +445,7 @@ footer .logo b{color:var(--brick)}
         var base={t:e.beginn||(e.datum_bis?"ganztägig":"Uhrzeit folgt"),title:e.titel,venue:e.ort||"",dist:distOf(e),cat:catOf(e),
           price:priceOf(e),stop:"",link:e.link||"",text:e.kurztext||"",gelb:e.status!=="gruen",
           hl:!!e.datum_bis||/festival/i.test(e.unterkategorie||""),range:e.datum_bis?fmtRange(s,en):"",s:s};
+        base.sub=subOf(e,base.cat);base.sub.forEach(function(x){SEEN[base.cat+":"+x]=1});
         if(DISTRICTS.indexOf(base.dist)<0)DISTRICTS.push(base.dist);
         occurrences(e).forEach(function(d){
           var o={};for(var k in base)o[k]=base[k];o.date=d;OCC.push(o);
@@ -434,13 +455,51 @@ footer .logo b{color:var(--brick)}
       });
     }).catch(function(){$("list").innerHTML='<div class="empty">Die Termine konnten gerade nicht geladen werden.</div>'});
   }
-  var DISTRICTS=["Stadtmitte","KTV","Warnemünde","Südstadt","Reutershagen","Gehlsdorf","Lütten Klein","Evershagen","Schmarl"];
+  var DISTRICTS=["Evershagen","Gehlsdorf","KTV","Lütten Klein","Reutershagen","Schmarl","Stadtmitte","Südstadt","Warnemünde"];
   var DOW=["So","Mo","Di","Mi","Do","Fr","Sa"];
   var DOWL=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
   var MON=["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."];
   var MONL=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
 
-  var state={day:0,cat:null,dist:null,q:""};
+  var state={day:0,cat:{},sub:{},free:false,dist:{},q:""};
+  /* Mehrfachauswahl: innerhalb einer Gruppe ODER, zwischen Gruppen UND */
+  function any(set){for(var k in set)return true;return false}
+  function ok(set,v){return !any(set)||!!set[v]}
+  function toggle(set,v){if(!v){for(var k in set)delete set[k]}else if(set[v])delete set[v];else set[v]=1}
+  function names(set){return Object.keys(set).join(", ")}
+  /* Kategorie + Unterfilter + Eintritt frei */
+  function catOk(f,e){
+    if(f.free&&e.price!=="frei")return false;
+    if(!any(f.cat))return true;
+    if(!f.cat[e.cat])return false;
+    var want=Object.keys(f.sub).filter(function(k){return k.indexOf(e.cat+":")===0});
+    if(!want.length)return true;
+    return e.sub.some(function(x){return f.sub[e.cat+":"+x]});
+  }
+  function catActive(f){return any(f.cat)||f.free}
+  function catChips(f){
+    var html='<button class="chip" type="button" data-c="" aria-pressed="'+(!any(f.cat))+'">Alles</button>';
+    Object.keys(CATS).forEach(function(c){
+      html+='<button class="chip" type="button" data-c="'+c+'" aria-pressed="'+!!f.cat[c]+'" style="--c:'+CATS[c]+'"><span class="dot"></span>'+c+(SUBS[c]?'<span class="caret" aria-hidden="true">'+(f.cat[c]?'▴':'▾')+'</span>':'')+'</button>';
+    });
+    html+='<button class="chip free" type="button" data-free="1" aria-pressed="'+f.free+'">€ Eintritt frei</button>';
+    Object.keys(SUBS).forEach(function(c){
+      if(!f.cat[c])return;
+      var l=SUBS[c].filter(function(x){return SEEN[c+":"+x[0]]});if(!l.length)return;
+      html+='<div class="subrow" style="--c:'+CATS[c]+'"><span class="sublabel">'+c+':</span>'+l.map(function(x){
+        var k=c+":"+x[0];return '<button class="chip sub" type="button" data-sub="'+k+'" aria-pressed="'+!!f.sub[k]+'">'+x[0]+'</button>'}).join("")+'</div>';
+    });
+    return html;
+  }
+  function catClick(f,ev){
+    var b=ev.target.closest(".chip");if(!b)return false;
+    if(b.dataset.free){f.free=!f.free;return true}
+    if(b.dataset.sub){toggle(f.sub,b.dataset.sub);return true}
+    var c=b.dataset.c;
+    toggle(f.cat,c);
+    Object.keys(f.sub).forEach(function(k){var cc=k.split(":")[0];if(!f.cat[cc])delete f.sub[k]});
+    return true;
+  }
   var today=new Date(); today.setHours(0,0,0,0);
   function dateFor(o){var d=new Date(today);d.setDate(d.getDate()+o);return d}
   function dayName(o){return o===0?"Heute":o===1?"Morgen":DOWL[dateFor(o).getDay()]}
@@ -452,8 +511,8 @@ footer .logo b{color:var(--brick)}
 
   function matches(e,ignore){
     if(ignore!=="day"&&e.d!==state.day)return false;
-    if(ignore!=="cat"&&state.cat&&e.cat!==state.cat)return false;
-    if(ignore!=="dist"&&state.dist&&e.dist!==state.dist)return false;
+    if(ignore!=="cat"&&!catOk(state,e))return false;
+    if(ignore!=="dist"&&!ok(state.dist,e.dist))return false;
     if(state.q){var h=(e.title+" "+e.venue+" "+e.dist+" "+e.cat).toLowerCase();if(h.indexOf(state.q)<0)return false}
     return true;
   }
@@ -470,17 +529,13 @@ footer .logo b{color:var(--brick)}
     $("days").innerHTML=html;
   }
   function renderCats(){
-    var html='<button class="chip" type="button" data-c="" aria-pressed="'+(!state.cat)+'">Alles</button>';
-    Object.keys(CATS).forEach(function(c){
-      html+='<button class="chip" type="button" data-c="'+c+'" aria-pressed="'+(state.cat===c)+'" style="--c:'+CATS[c]+'"><span class="dot"></span>'+c+'</button>';
-    });
-    $("cats").innerHTML=html;
+    $("cats").innerHTML=catChips(state);
   }
   function renderDistricts(){
-    var html='<button class="district" type="button" data-s="" aria-pressed="'+(!state.dist)+'"><span>Ganz Rostock</span><span>'+EVENTS.filter(function(e){return matches(e,"dist")}).length+'</span></button>';
+    var html='<button class="district" type="button" data-s="" aria-pressed="'+(!any(state.dist))+'"><span>Ganz Rostock</span><span>'+EVENTS.filter(function(e){return matches(e,"dist")}).length+'</span></button>';
     DISTRICTS.forEach(function(s){
       var n=EVENTS.filter(function(e){return e.dist===s&&matches(e,"dist")}).length;
-      html+='<button class="district" type="button" data-s="'+s+'" aria-pressed="'+(state.dist===s)+'"><span>'+s+'</span><span>'+n+'</span></button>';
+      html+='<button class="district" type="button" data-s="'+s+'" aria-pressed="'+!!state.dist[s]+'"><span>'+s+'</span><span>'+n+'</span></button>';
     });
     $("districts").innerHTML=html;
   }
@@ -489,16 +544,16 @@ footer .logo b{color:var(--brick)}
     var d=dateFor(state.day);
     $("listHead").textContent=dayName(state.day)+", "+d.getDate()+". "+MON[d.getMonth()];
     $("heroWhen").textContent=state.day===0?"heute":state.day===1?"morgen":"am "+DOWL[d.getDay()];
-    $("result").textContent=items.length+(items.length===1?" Termin":" Termine")+(state.dist?" in "+state.dist:"");
+    $("result").textContent=items.length+(items.length===1?" Termin":" Termine")+(any(state.dist)?" in "+names(state.dist):"");
     if(!items.length){
       var from=dateFor(state.day), seenT={}, up=OCC.filter(function(e){
         if(e.date<=from)return false;
-        if(state.cat&&e.cat!==state.cat)return false;
-        if(state.dist&&e.dist!==state.dist)return false;
+        if(!catOk(state,e))return false;
+        if(!ok(state.dist,e.dist))return false;
         if(state.q&&(e.title+" "+e.venue+" "+e.dist+" "+e.cat).toLowerCase().indexOf(state.q)<0)return false;
         if(seenT[e.title])return false; seenT[e.title]=1; return true;
       }).sort(function(a,b){return a.date-b.date}).slice(0,6);
-      var head=(state.cat||state.dist||state.q)?'An diesem Tag passt nichts zu deinen Filtern. <button type="button" id="reset">Filter zurücksetzen</button>':'An diesem Tag ist noch nichts eingetragen.';
+      var head=(catActive(state)||any(state.dist)||state.q)?'An diesem Tag passt nichts zu deinen Filtern. <button type="button" id="reset">Filter zurücksetzen</button>':'An diesem Tag ist noch nichts eingetragen.';
       $("list").innerHTML='<div class="empty">'+head+'</div>'+(up.length?'<h3 class="soon">Demnächst in Rostock</h3>'+up.map(function(e){
         var d=e.date, lbl=DOW[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.';
         return '<article class="ev'+(e.gelb?' pending':'')+'"><time>'+lbl+'</time><div><h3>'+titleHTML(e)+'</h3>'+
@@ -524,9 +579,9 @@ footer .logo b{color:var(--brick)}
   function render(){renderDays();renderCats();renderDistricts();renderList()}
 
   $("days").addEventListener("click",function(ev){var b=ev.target.closest(".day");if(!b)return;state.day=+b.dataset.o;render()});
-  $("cats").addEventListener("click",function(ev){var b=ev.target.closest(".chip");if(!b)return;state.cat=b.dataset.c||null;render()});
-  $("districts").addEventListener("click",function(ev){var b=ev.target.closest(".district");if(!b)return;state.dist=b.dataset.s||null;render()});
-  $("list").addEventListener("click",function(ev){if(ev.target.id==="reset"){state.cat=null;state.dist=null;state.q="";$("q").value="";render()}});
+  $("cats").addEventListener("click",function(ev){if(catClick(state,ev))render()});
+  $("districts").addEventListener("click",function(ev){var b=ev.target.closest(".district");if(!b)return;toggle(state.dist,b.dataset.s);render()});
+  $("list").addEventListener("click",function(ev){if(ev.target.id==="reset"){state.cat={};state.sub={};state.free=false;state.dist={};state.q="";$("q").value="";render()}});
   $("q").addEventListener("input",function(){state.q=this.value.trim().toLowerCase();render()});
   $("searchForm").addEventListener("submit",function(e){e.preventDefault()});
 
@@ -549,16 +604,16 @@ footer .logo b{color:var(--brick)}
   var MSHORT=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
   var NM=24, yData={}, sel={}, curM=0;
   function ym(i){var d=new Date(today.getFullYear(),today.getMonth()+i,1);return [d.getFullYear(),d.getMonth()]}
-  var yf={cat:null,dist:null,q:"",mode:"monate"};
+  var yf={cat:{},sub:{},free:false,dist:{},q:"",mode:"monate"};
   try{var sm=localStorage.getItem("rw-mode");if(sm==="liste")yf.mode="liste"}catch(e){}
   function pass(e){
-    if(yf.cat&&e.cat!==yf.cat)return false;
-    if(yf.dist&&e.dist!==yf.dist)return false;
+    if(!catOk(yf,e))return false;
+    if(!ok(yf.dist,e.dist))return false;
     if(yf.q&&(e.title+" "+e.venue+" "+e.dist+" "+e.cat).toLowerCase().indexOf(yf.q)<0)return false;
     return true;
   }
   function fl(k){return (yData[k]||[]).filter(pass)}
-  function filtered(){return yf.cat||yf.dist||yf.q}
+  function filtered(){return catActive(yf)||any(yf.dist)||yf.q}
   function key(d){return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()}
   function nthWd(Y,m,wd,n){var d=new Date(Y,m,1);while(d.getDay()!==wd)d.setDate(d.getDate()+1);d.setDate(d.getDate()+7*(n-1));return d}
   function lastWd(Y,m,wd){var d=new Date(Y,m+1,0);while(d.getDay()!==wd)d.setDate(d.getDate()-1);return d}
@@ -630,10 +685,9 @@ footer .logo b{color:var(--brick)}
   function renderYTools(){
     $("modeMonth").setAttribute("aria-pressed",String(yf.mode==="monate"));
     $("modeList").setAttribute("aria-pressed",String(yf.mode==="liste"));
-    $("ycats").innerHTML='<button class="chip" type="button" data-c="" aria-pressed="'+(!yf.cat)+'">Alles</button>'+
-      Object.keys(CATS).map(function(c){return '<button class="chip" type="button" data-c="'+c+'" aria-pressed="'+(yf.cat===c)+'" style="--c:'+CATS[c]+'"><span class="dot"></span>'+c+'</button>'}).join("");
-    $("ydists").innerHTML='<button class="chip" type="button" data-s="" aria-pressed="'+(!yf.dist)+'">Ganz Rostock</button>'+
-      DISTRICTS.map(function(s){return '<button class="chip" type="button" data-s="'+s+'" aria-pressed="'+(yf.dist===s)+'">'+s+'</button>'}).join("");
+    $("ycats").innerHTML=catChips(yf);
+    $("ydists").innerHTML='<button class="chip" type="button" data-s="" aria-pressed="'+(!any(yf.dist))+'">Ganz Rostock</button>'+
+      DISTRICTS.map(function(s){return '<button class="chip" type="button" data-s="'+s+'" aria-pressed="'+!!yf.dist[s]+'">'+s+'</button>'}).join("");
   }
   function renderMonths(){
     var html="", n=0, asList=yf.mode==="liste";
@@ -687,10 +741,10 @@ footer .logo b{color:var(--brick)}
   }
   $("modeMonth").addEventListener("click",function(){setMode("monate")});
   $("modeList").addEventListener("click",function(){setMode("liste")});
-  $("ycats").addEventListener("click",function(ev){var b=ev.target.closest(".chip");if(!b)return;yf.cat=b.dataset.c||null;renderMonths()});
-  $("ydists").addEventListener("click",function(ev){var b=ev.target.closest(".chip");if(!b)return;yf.dist=b.dataset.s||null;renderMonths()});
+  $("ycats").addEventListener("click",function(ev){if(catClick(yf,ev))renderMonths()});
+  $("ydists").addEventListener("click",function(ev){var b=ev.target.closest(".chip");if(!b)return;toggle(yf.dist,b.dataset.s);renderMonths()});
   $("yq").addEventListener("input",function(){yf.q=this.value.trim().toLowerCase();renderMonths()});
-  $("ycount").addEventListener("click",function(ev){if(ev.target.id==="yreset"){yf.cat=null;yf.dist=null;yf.q="";$("yq").value="";renderMonths()}});
+  $("ycount").addEventListener("click",function(ev){if(ev.target.id==="yreset"){yf.cat={};yf.sub={};yf.free=false;yf.dist={};yf.q="";$("yq").value="";renderMonths()}});
 
   /* ---------- Ansichten ---------- */
   function route(){
@@ -704,7 +758,7 @@ footer .logo b{color:var(--brick)}
     else window.scrollTo(0,0);
   }
   window.addEventListener("hashchange",route);
-  loadEvents().then(function(){render();route();});
+  loadEvents().then(function(){DISTRICTS.sort(function(a,b){return a.localeCompare(b,"de")});render();route();});
 })();
 </script>
 </body>
