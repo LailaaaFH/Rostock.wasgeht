@@ -1,0 +1,317 @@
+{
+ "Albert-Einstein-Straße 2–22, 18059 Rostock (IEF-Standorte)": {
+  "lat": 54.077733,
+  "lon": 12.114469,
+  "genau": true
+ },
+ "Alter Markt 3, 18055 Rostock": {
+  "lat": 54.08977,
+  "lon": 12.146932,
+  "genau": true
+ },
+ "Am Lichtenhäger Brink 10, Rostock": {
+  "lat": 54.151171,
+  "lon": 12.063694,
+  "genau": false
+ },
+ "Am Vögenteich 25 A, Rostock": {
+  "lat": 54.085186,
+  "lon": 12.125513,
+  "genau": false
+ },
+ "Am Vögtenteich 19, 18057 Rostock": {
+  "lat": 54.085186,
+  "lon": 12.125513,
+  "genau": true
+ },
+ "An der Jägerbäk 1, 18069 Rostock": {
+  "lat": 54.109744,
+  "lon": 12.078199,
+  "genau": true
+ },
+ "Barnstorfer Ring 1, 18059 Rostock": {
+  "lat": 54.079432,
+  "lon": 12.083585,
+  "genau": true
+ },
+ "Barnstorfer Weg 4, 18057 Rostock": {
+  "lat": 54.087897,
+  "lon": 12.12011,
+  "genau": true
+ },
+ "Bei der Marienkirche 1, 18055 Rostock": {
+  "lat": 54.089152,
+  "lon": 12.137564,
+  "genau": true
+ },
+ "Bei der Nikolaikirche 1, 18055 Rostock": {
+  "lat": 54.087768,
+  "lon": 12.146586,
+  "genau": true
+ },
+ "Beim St.-Katharinenstift 8, 18055 Rostock": {
+  "lat": 54.09165,
+  "lon": 12.144419,
+  "genau": true
+ },
+ "Breite Straße 15–17, 18055 Rostock": {
+  "lat": 54.08885,
+  "lon": 12.134949,
+  "genau": true
+ },
+ "Doberaner Str. 111, 18057 Rostock": {
+  "lat": 54.091788,
+  "lon": 12.113735,
+  "genau": true
+ },
+ "Doberaner Str. 134/135, 18057 Rostock": {
+  "lat": 54.092739,
+  "lon": 12.109581,
+  "genau": true
+ },
+ "Doberaner Str. 21, 18057 Rostock": {
+  "lat": 54.089115,
+  "lon": 12.120589,
+  "genau": true
+ },
+ "Doberaner Str. 5, 18057 Rostock": {
+  "lat": 54.087807,
+  "lon": 12.12521,
+  "genau": true
+ },
+ "Erich-Schlesinger-Str. 19a, 18059 Rostock": {
+  "lat": 54.078779,
+  "lon": 12.11468,
+  "genau": true
+ },
+ "Feldstraße 54, 18057 Rostock": {
+  "lat": 54.084722,
+  "lon": 12.121577,
+  "genau": true
+ },
+ "Friedrichstr. 23, 18057 Rostock": {
+  "lat": 54.090978,
+  "lon": 12.123127,
+  "genau": true
+ },
+ "Fritz-Reuter-Str. 55, 18057 Rostock": {
+  "lat": 54.088383,
+  "lon": 12.112777,
+  "genau": true
+ },
+ "Groß Schwaßer Weg, Rostock": {
+  "lat": 54.08201,
+  "lon": 12.06636,
+  "genau": true
+ },
+ "Hamburger Str. 40, 18069 Rostock": {
+  "lat": 54.098572,
+  "lon": 12.087713,
+  "genau": true
+ },
+ "Hinrichsdorfer Straße, Rostock": {
+  "lat": 54.109909,
+  "lon": 12.162986,
+  "genau": true
+ },
+ "Hölderlinweg 20, 18147 Rostock": {
+  "lat": 54.112363,
+  "lon": 12.151205,
+  "genau": true
+ },
+ "KGS Südstadt, Rostock": {
+  "lat": 54.074534,
+  "lon": 12.127923,
+  "genau": true
+ },
+ "Klenow Tor, Rostock": {
+  "lat": 54.151862,
+  "lon": 12.072513,
+  "genau": true
+ },
+ "Klosterhof 7, 18055 Rostock": {
+  "lat": 54.087418,
+  "lon": 12.132027,
+  "genau": true
+ },
+ "Kopernikusstr. 17, 18057 Rostock": {
+  "lat": 54.085009,
+  "lon": 12.094191,
+  "genau": true
+ },
+ "Kröpeliner Tor, 18055 Rostock": {
+  "lat": 54.088459,
+  "lon": 12.129205,
+  "genau": true
+ },
+ "Kurt-Schumacher-Ring 160, Rostock": {
+  "lat": 54.102295,
+  "lon": 12.171531,
+  "genau": true
+ },
+ "Leuchtturmvorplatz, 18119 Warnemünde": {
+  "lat": 54.18205,
+  "lon": 12.08575,
+  "genau": false
+ },
+ "Margaretenplatz, 18057 Rostock": {
+  "lat": 54.087897,
+  "lon": 12.115695,
+  "genau": true
+ },
+ "Maxim-Gorki-Straße, Rostock": {
+  "lat": 54.121394,
+  "lon": 12.052282,
+  "genau": true
+ },
+ "Neptunallee 9a, 18057 Rostock": {
+  "lat": 54.095814,
+  "lon": 12.105637,
+  "genau": true
+ },
+ "Neuer Markt 1, 18055 Rostock": {
+  "lat": 54.088756,
+  "lon": 12.141162,
+  "genau": true
+ },
+ "Neuer Markt 2, 18055 Rostock": {
+  "lat": 54.088055,
+  "lon": 12.141433,
+  "genau": true
+ },
+ "Neuer Markt, 18055 Rostock": {
+  "lat": 54.088604,
+  "lon": 12.140117,
+  "genau": true
+ },
+ "Parkplatz Schnatermann, Rostock": {
+  "lat": 54.177362,
+  "lon": 12.15284,
+  "genau": false
+ },
+ "Promenade Warnemünde / Leuchtturm": {
+  "lat": 54.18205,
+  "lon": 12.08575,
+  "genau": false
+ },
+ "Rigaer Str. 5, 18107 Rostock": {
+  "lat": 54.138919,
+  "lon": 12.058916,
+  "genau": true
+ },
+ "Rostocker Str. 8, 18119 Rostock": {
+  "lat": 54.174468,
+  "lon": 12.088673,
+  "genau": true
+ },
+ "Rostocker Weihnachtsmarkt – Kröpeliner Straße": {
+  "lat": 54.088621,
+  "lon": 12.13798,
+  "genau": false
+ },
+ "Rostocker Weihnachtsmarkt – Märchenwelt; Treffpunkt Kröpeliner-Tor-Vorplatz, Stand „Alt Rostock“ (Standnr. 5000) beim Fotomotiv Weihnachtsmann": {
+  "lat": 54.088459,
+  "lon": 12.129205,
+  "genau": false
+ },
+ "S-Bahn-Haltestelle Marienehe, Rostock": {
+  "lat": 54.11577,
+  "lon": 12.082217,
+  "genau": false
+ },
+ "Schillerplatz 10, 18055 Rostock": {
+  "lat": 54.077765,
+  "lon": 12.136658,
+  "genau": true
+ },
+ "Schillingallee 51, 18057 Rostock": {
+  "lat": 54.083019,
+  "lon": 12.097532,
+  "genau": true
+ },
+ "Schmarl-Dorf 40, 18106 Rostock": {
+  "lat": 54.136537,
+  "lon": 12.083218,
+  "genau": true
+ },
+ "Schwaansche Str. 6, 18055 Rostock": {
+  "lat": 54.087702,
+  "lon": 12.135525,
+  "genau": true
+ },
+ "Slüterstraße, 18055 Rostock": {
+  "lat": 54.091189,
+  "lon": 12.148583,
+  "genau": true
+ },
+ "Südring 90, 18059 Rostock": {
+  "lat": 54.077014,
+  "lon": 12.124799,
+  "genau": true
+ },
+ "Thomas-Müntzer-Platz, 18057 Rostock": {
+  "lat": 54.090403,
+  "lon": 12.102665,
+  "genau": true
+ },
+ "Tiergartenallee 1-2, 18059 Rostock": {
+  "lat": 54.08067,
+  "lon": 12.102565,
+  "genau": true
+ },
+ "Tiergartenallee 1–2, 18059 Rostock": {
+  "lat": 54.08067,
+  "lon": 12.102565,
+  "genau": true
+ },
+ "Universitätsplatz 1, 18055 Rostock": {
+  "lat": 54.087692,
+  "lon": 12.133398,
+  "genau": true
+ },
+ "Volkstheater Rostock – TheaterBar": {
+  "lat": 54.092739,
+  "lon": 12.109581,
+  "genau": false
+ },
+ "Wallanlagen, 18055 Rostock": {
+  "lat": 54.086244,
+  "lon": 12.135772,
+  "genau": true
+ },
+ "Warnow Park, Rostock": {
+  "lat": 54.138919,
+  "lon": 12.058916,
+  "genau": false
+ },
+ "Warnowufer 55, 18057 Rostock": {
+  "lat": 54.093903,
+  "lon": 12.116581,
+  "genau": true
+ },
+ "Warnowufer 56, 18057 Rostock": {
+  "lat": 54.093694,
+  "lon": 12.117373,
+  "genau": true
+ },
+ "Warnowufer 57, 18057 Rostock": {
+  "lat": 54.093545,
+  "lon": 12.117948,
+  "genau": true
+ },
+ "Wismarsche Str. 6/7, 18057 Rostock": {
+  "lat": 54.087621,
+  "lon": 12.122346,
+  "genau": true
+ },
+ "Zur HanseMesse 1–2, 18106 Rostock": {
+  "lat": 54.139184,
+  "lon": 12.073133,
+  "genau": true
+ },
+ "li.wu. im Metropol": {
+  "lat": 54.087897,
+  "lon": 12.12011,
+  "genau": true
+ }
+}
