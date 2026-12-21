@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-17",
+  "stand": "2026-12-21",
   "termine": [
     {
       "titel": "Kammerkonzert – Beethoven, Schumann",
@@ -208,6 +208,38 @@
       "link": "https://www.uni-rostock.de/universitaet/kommunikation-und-aktuelles/presse-und-kommunikationsstelle/veranstaltungskalender/",
       "grund": "unvollständig (Ort fehlt) – bei vollständigen Angaben im nächsten Lauf neu einreichen",
       "lauf": "2026-12-17"
+    },
+    {
+      "titel": "Ines Geipel: »Landschaft ohne Zeugen. Buchenwald und der Riss der Erinnerung« (Buchvorstellung & Gespräch)",
+      "datum": "2027-02-03",
+      "ort": "Literaturhaus Rostock (Peter-Weiss-Haus)",
+      "link": "https://www.literaturhaus-rostock.de/veranstaltung/2027-02-03_ines-geipel-%c2%bblandschaft-ohne-zeugen-buchenwald-und-der-riss-der-erinnerung%c2%ab/",
+      "grund": "Dublette (zusammengeführt mit Index 0)",
+      "lauf": "2026-12-21"
+    },
+    {
+      "titel": "Astrid Köhler & Daisy Schlesinger (Hg.): »Auf dem schmalen Steg zwischen Tatsache und Tatsache. Klaus Schlesingers literarischer Journalismus« (Teatime-Buchvorstellung)",
+      "datum": "2027-02-06",
+      "ort": "Literaturhaus Rostock (Peter-Weiss-Haus)",
+      "link": "https://www.literaturhaus-rostock.de/veranstaltung/2027-02-06_astrid-koehler-und-daisy-schlesinger-hg-%c2%bbauf-dem-schmalen-steg-zwischen-tatsache-und-tatsache-klaus-schlesingers-literarischer-journalismus%c2%ab/",
+      "grund": "Dublette (zusammengeführt mit Index 1)",
+      "lauf": "2026-12-21"
+    },
+    {
+      "titel": "Christa Wolf und Brigitte Reimann: »Sei gegrüßt und lebe!« (Szenische Lesung & Gespräch)",
+      "datum": "2027-02-19",
+      "ort": "Literaturhaus Rostock (Peter-Weiss-Haus)",
+      "link": "https://www.literaturhaus-rostock.de/veranstaltung/2027-02-19_christa-wolf-und-brigitte-reimann-%c2%bbsei-gegruesst-und-lebe-eine-freundschaft-in-briefen-und-tagebuechern-1964-1973%c2%ab/",
+      "grund": "Dublette (zusammengeführt mit Index 2)",
+      "lauf": "2026-12-21"
+    },
+    {
+      "titel": "Lange Nacht des Wissens an der hmt (Vortrag)",
+      "datum": "2027-05-27",
+      "ort": "hmt Rostock – Kammermusiksaal",
+      "link": "https://www.hmt-rostock.de/veranstaltungen/veranstaltungskalender/e/n/lange-nacht-des-wissens-292643/",
+      "grund": "Dublette (Teil des bestehenden Gesamttermins „Lange Nacht des Wissens“ – dort als Programmpunkt hmt 17:00 Kammermusiksaal ergänzen)",
+      "lauf": "2026-12-21"
     }
   ]
 }
