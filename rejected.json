@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-21",
+  "stand": "2026-12-24",
   "termine": [
     {
       "titel": "Kammerkonzert – Beethoven, Schumann",
@@ -240,6 +240,14 @@
       "link": "https://www.hmt-rostock.de/veranstaltungen/veranstaltungskalender/e/n/lange-nacht-des-wissens-292643/",
       "grund": "Dublette (Teil des bestehenden Gesamttermins „Lange Nacht des Wissens“ – dort als Programmpunkt hmt 17:00 Kammermusiksaal ergänzen)",
       "lauf": "2026-12-21"
+    },
+    {
+      "titel": "F.C. Hansa Rostock – 1. FC Saarbrücken (3. Liga, 22. Spieltag)",
+      "datum": "2027-02-06",
+      "ort": "Ostseestadion",
+      "link": "https://www.fch.de/profis/spielplan.html",
+      "grund": "Claude-Check 24.12.2026: laut fch.de Auswärtsspiel (1. FC Saarbrücken – F.C. Hansa, Sa 06.02.2027 16:30), kein Heimspiel in Rostock",
+      "lauf": "2026-12-24"
     }
   ]
 }

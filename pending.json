@@ -1,7 +1,32 @@
 {
-  "stand": "2026-12-21",
+  "stand": "2026-12-24",
   "hinweis": "Gelbe Termine zur Freigabe durch Laila – werden auf der Seite nicht angezeigt.",
   "events": [
+    {
+      "id": "2027-01-11-glueck-allein-macht-auch-nicht-wahnsinnig-wei-li-wu",
+      "titel": "Glück allein macht auch nicht wahnsinnig weise (Film mit Regisseur)",
+      "datum": "2027-01-11",
+      "datum_bis": null,
+      "beginn": "19:00",
+      "ende": null,
+      "wiederholung": "einmalig",
+      "ort": "li.wu. in der Frieda 23",
+      "adresse": "Friedrichstr. 23, 18057 Rostock",
+      "stadtteil": "Stadtmitte",
+      "bereich": "Bühne/Kino/Lesung/Kunst",
+      "unterkategorie": "Kino",
+      "musikrichtung": null,
+      "altersgruppe": "alle",
+      "preis": "siehe Link",
+      "barrierefrei": "unbekannt",
+      "link": "https://www.liwu.de/kinoprogramm/a-z/5400-glueck-allein-macht-auch-nicht-wahnsinnig-weise",
+      "anbieter": "li.wu.",
+      "quelle": "sammler",
+      "bild_rechte": "kein Bild",
+      "kurztext": "Doku über eine Landkommune in Mecklenburg. Nach dem Film beantwortet der Regisseur eure Fragen.",
+      "status": "gelb",
+      "pruefnotiz": "Kein Doppel-Eintrag zum 07.01. (anderes Datum). Beim selben Film widersprachen sich Filmseite (Frieda 23) und Spielplan (Warnemünde); Laila hat den Ort nur für den 07.01. bestätigt, für den 11.01. ist der Ort im Spielplan nicht geprüft – bitte kurz bestätigen. (Kurzlauf 2026-12-24)"
+    },
     {
       "id": "2027-01-14-spowi-ausstand-lt-club",
       "titel": "Spowi – Ausstand",
@@ -152,35 +177,6 @@
       "kurztext": "Christoph Dahlberg zeigt in der Kunsthalle „The Future is now“ – eine Einzelausstellung des Künstlers.",
       "status": "gelb",
       "pruefnotiz": "Ausstellung ohne Uhrzeit/Öffnungszeiten (Beginn null) – Öffnungszeiten der Kunsthalle ergänzen. Eröffnung als eigener Termin (Rohtermin 136). (Tiefenlauf 2026-12-21)"
-    },
-    {
-      "id": "2027-02-05-f-c-hansa-rostock-1-fc-saarbruecken-3-li-ostseestadion",
-      "titel": "F.C. Hansa Rostock – 1. FC Saarbrücken (3. Liga, 22. Spieltag)",
-      "datum": "2027-02-05",
-      "datum_bis": "2027-02-07",
-      "beginn": null,
-      "ende": null,
-      "wiederholung": "einmalig",
-      "ort": "Ostseestadion",
-      "adresse": "Kopernikusstr. 17, 18057 Rostock",
-      "stadtteil": "Hansaviertel",
-      "bereich": "Sport/Märkte/Feste/Führungen",
-      "unterkategorie": "Fußball",
-      "musikrichtung": null,
-      "altersgruppe": "alle",
-      "preis": "siehe Link",
-      "barrierefrei": "unbekannt",
-      "link": "https://www.fch.de/profis/spielplan.html",
-      "anbieter": "F.C. Hansa Rostock",
-      "quelle": "sammler",
-      "bild_rechte": "kein Bild",
-      "kurztext": "Der 1. FC Saarbrücken kommt an die Ostsee – Heimspiel für Hansa in der 3. Liga.",
-      "status": "gelb",
-      "pruefnotiz": "Spiel noch nicht zeitgenau angesetzt (Datum = Spieltag-Zeitraum) – erst nach DFL-Ansetzung veröffentlichen. Quelle Heimspiele (Nr. 25) hat Status „prüfen“ (noch nicht auf Vertrauensliste bestätigt). | 03.12.2026 Recherche: fch.de/profis/spielplan (03.12.): noch keine Anstoßzeit angesetzt, nur Spieltag-Zeitraum 2027-02-05–2027-02-07. Nach DFB-Ansetzung neu prüfen. (Quelle: https://www.fch.de/profis/spielplan.html) | 17.12.2026 erneut geprüft (Lailas Notiz): fch.de nennt weiter nur 05.–07.02.2027 ohne Anstoßzeit → bleibt gelb bis zur Ansetzung.",
-      "wiedervorlage": {
-        "ab": "2026-12-11",
-        "grund": "fch.de/profis/spielplan (03.12.): noch keine Anstoßzeit angesetzt, nur Spieltag-Zeitraum 2027-02-05–2027-02-07. Nach DFB-Ansetzung neu prüfen."
-      }
     },
     {
       "id": "2027-02-06-vorspiel-projektarbeiten-schauspiel-hmt-rostock-katharin",
@@ -387,7 +383,7 @@
       "bild_rechte": "kein Bild",
       "kurztext": "Winterliche Mitmachaktion am Strand von Warnemünde: rein ins kalte Wasser und dazu Atemübungen. Uhrzeit und Treffpunkt folgen.",
       "status": "gelb",
-      "pruefnotiz": "Tourismuszentrale auf Vertrauensliste, aber Uhrzeit fehlt („Uhrzeit folgt“), Adresse/Treffpunkt fehlt, Link nur Übersichtsseite Wintererlebnis; Warnemünde im Gebiet. Linkcheck nicht möglich (keine Webrecherche in diesem Lauf). | 03.12.2026 Recherche: Treffpunkt laut Seite: Rettungsturm 3, Strandzugang 11, Seebad Warnemünde; Teilnahme kostenfrei, wetterabhängig, Haftungsverzicht nötig. Uhrzeit noch nicht genannt, PLZ für Treffpunkt nicht angegeben. (Quelle: https://www.rostock.de/wintererlebnis-warnemuende) | 17.12.2026: rostock.de/wintererlebnis-warnemuende nennt weiter keine Uhrzeit und keine Kontakt-Mail; Nachfrage-Text für das Kontaktformular an Laila gegeben.",
+      "pruefnotiz": "Tourismuszentrale auf Vertrauensliste, aber Uhrzeit fehlt („Uhrzeit folgt“), Adresse/Treffpunkt fehlt, Link nur Übersichtsseite Wintererlebnis; Warnemünde im Gebiet. Linkcheck nicht möglich (keine Webrecherche in diesem Lauf). | 03.12.2026 Recherche: Treffpunkt laut Seite: Rettungsturm 3, Strandzugang 11, Seebad Warnemünde; Teilnahme kostenfrei, wetterabhängig, Haftungsverzicht nötig. Uhrzeit noch nicht genannt, PLZ für Treffpunkt nicht angegeben. (Quelle: https://www.rostock.de/wintererlebnis-warnemuende) | 17.12.2026: rostock.de/wintererlebnis-warnemuende nennt weiter keine Uhrzeit und keine Kontakt-Mail; Nachfrage-Text für das Kontaktformular an Laila gegeben. | 24.12.2026 Claude-Check: rostock.de nennt weiter keine Uhrzeit; Nachfrage über Kontaktformular rostock.de/kontakt (Text an Laila am 17.12.) bzw. bei den Rostocker Seehunden e. V.",
       "wiedervorlage": {
         "ab": "2026-12-19",
         "grund": "Treffpunkt laut Seite: Rettungsturm 3, Strandzugang 11, Seebad Warnemünde; Teilnahme kostenfrei, wetterabhängig, Haftungsverzicht nötig. Uhrzeit noch nicht genannt, PLZ für Treffpunkt nicht angegeben."
@@ -444,35 +440,6 @@
       "status": "gelb",
       "pruefnotiz": "Uhrzeit fehlt (nur Datum aus inRostock-Programmflyer); Link nur Flyer-PDF, keine Terminseite. (Tiefenlauf 2026-12-21)",
       "ticketstatus": "Vorverkauf"
-    },
-    {
-      "id": "2027-02-19-f-c-hansa-rostock-fc-viktoria-koeln-3-li-ostseestadion",
-      "titel": "F.C. Hansa Rostock – FC Viktoria Köln (3. Liga, 24. Spieltag)",
-      "datum": "2027-02-19",
-      "datum_bis": "2027-02-21",
-      "beginn": null,
-      "ende": null,
-      "wiederholung": "einmalig",
-      "ort": "Ostseestadion",
-      "adresse": "Kopernikusstr. 17, 18057 Rostock",
-      "stadtteil": "Hansaviertel",
-      "bereich": "Sport/Märkte/Feste/Führungen",
-      "unterkategorie": "Fußball",
-      "musikrichtung": null,
-      "altersgruppe": "alle",
-      "preis": "siehe Link",
-      "barrierefrei": "unbekannt",
-      "link": "https://www.fch.de/profis/spielplan.html",
-      "anbieter": "F.C. Hansa Rostock",
-      "quelle": "sammler",
-      "bild_rechte": "kein Bild",
-      "kurztext": "Hansa empfängt den FC Viktoria Köln. Drittliga-Fußball.",
-      "status": "gelb",
-      "pruefnotiz": "Spiel noch nicht zeitgenau angesetzt (Datum = Spieltag-Zeitraum) – erst nach DFL-Ansetzung veröffentlichen. Quelle Heimspiele (Nr. 25) hat Status „prüfen“ (noch nicht auf Vertrauensliste bestätigt). | 03.12.2026 Recherche: fch.de/profis/spielplan (03.12.): noch keine Anstoßzeit angesetzt, nur Spieltag-Zeitraum 2027-02-19–2027-02-21. Nach DFB-Ansetzung neu prüfen. (Quelle: https://www.fch.de/profis/spielplan.html)",
-      "wiedervorlage": {
-        "ab": "2026-12-25",
-        "grund": "fch.de/profis/spielplan (03.12.): noch keine Anstoßzeit angesetzt, nur Spieltag-Zeitraum 2027-02-19–2027-02-21. Nach DFB-Ansetzung neu prüfen."
-      }
     },
     {
       "id": "2027-02-20-prof-dr-michael-tsokos-phaenom-stadthalle-rost",
