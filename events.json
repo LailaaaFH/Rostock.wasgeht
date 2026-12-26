@@ -1643,8 +1643,8 @@
       "quelle": "sammler",
       "bild_rechte": "kein Bild",
       "kurztext": "Friday Night im LT-Club: Party bis zum Morgen, die Reihe läuft etwa alle zwei Wochen.",
-      "status": "gruen",
-      "pruefnotiz": "Vertrauensliste, alle Pflichtfelder vollständig. (Tiefenlauf 07.12.2026)"
+      "status": "gelb",
+      "pruefnotiz": "Vertrauensliste, alle Pflichtfelder vollständig. (Tiefenlauf 07.12.2026) | 26.12.2026: steht nicht mehr auf lt-club.de, bis zur Klärung nicht anzeigen."
     },
     {
       "id": "2027-01-02-opernhits-fuer-kids-volkstheater-rostock",
@@ -1701,7 +1701,7 @@
       "titel": "Rostock Seawolves vs. Telekom Baskets Bonn (easyCredit BBL)",
       "datum": "2027-01-02",
       "datum_bis": null,
-      "beginn": "18:30",
+      "beginn": "20:00",
       "ende": null,
       "wiederholung": "einmalig",
       "ort": "StadtHalle Rostock",
@@ -1719,7 +1719,7 @@
       "bild_rechte": "kein Bild",
       "kurztext": "Die Seawolves spielen in der easyCredit BBL gegen die Telekom Baskets Bonn. Feuer das Team von der Tribüne aus an.",
       "status": "gruen",
-      "pruefnotiz": "Tip-off widersprüchlich (seawolves.de 20:00, live-inrostock.de 18:30). Quelle Heimspiele (Nr. 25) hat Status „prüfen“ (noch nicht auf Vertrauensliste bestätigt). | Lauf 30.11.2026: Uhrzeit nachgetragen von seawolves.de (20:00); WIDERSPRUCH: live-inrostock.de nennt 18:30 – vor Freigabe prüfen – Widerspruch Tip-off bleibt offen (seawolves.de 20:00, live-inrostock.de 18:30) – Uhrzeit nicht übernehmen, bis geklärt; Link nur allgemeiner Spielplan; Quelle Nr. 25 „prüfen“. Linkcheck nicht möglich (keine Webrecherche in diesem Lauf). | 03.12.2026 Recherche: Widerspruch bleibt: seawolves.de/spielplan nennt am 03.12. Tip-off 20:00 (keine Verlegungsnotiz); inRostock-Eventseite (Hallenbetreiber, = Termin-Link) nennt 18:30 Uhr, Hausöffnung 17:00. Bei allen anderen Spielen passt inRostock exakt zum Vereinsspielplan (Hausöffnung 1,5 h vor Beginn) – hier nicht. Halle StadtHalle Rostock durch inRostock bestätigt. Beginn bleibt null. (Quelle: https://www.seawolves.de/spielplan/) | Frage an Laila: Seawolves vs. Bonn 02.01.: Verein sagt 20:00, StadtHalle (inRostock) sagt 18:30 (Hausöffnung 17:00). Willst du beim Ticketing/Verein nachfragen oder bis zur Klärung ohne Uhrzeit veröffentlichen? | 07.12.2026 Tiefenlauf: Fehlende Anwurfzeit 20:00 nachgetragen laut seawolves.de (Hausseite). Notiz Laila: 18:30 Spielstart (17:00 Einlass). Freigegeben von Laila am 2026-12-14. Einlass 17:00. 14.12.2026 Tiefenlauf: Keine echte Änderung: seawolves.de nennt seit 30.11. 20:00, Laila hat am 14.12. bewusst 18:30 (Einlass 17:00) freigegeben – Bestand bleibt, Widerspruch nur notieren. Tiefenlauf 21.12.2026: WIDERSPRUCH: seawolves.de (Startseite/Spielplan) nennt 20:00, Lailas Notiz vom 11.12. „18:30 Spielstart (17:00 Einlass)“ deckt sich mit der inRostock-Eventseite (Hallenbetreiber, Termin-Link). Keine neue Information – 20:00 stand schon seit 30.11. auf seawolves.de, Laila hat 18:30 am 14.12. bewusst freigegeben. Entscheidung: 18:30 bleibt (im Zweifel früher; Einlass 17:00), bleibt grün; Widerspruch nur notiert – vor dem Spieltag kurz bei Verein/Ticketing gegenchecken."
+      "pruefnotiz": "Tip-off widersprüchlich (seawolves.de 20:00, live-inrostock.de 18:30). Quelle Heimspiele (Nr. 25) hat Status „prüfen“ (noch nicht auf Vertrauensliste bestätigt). | Lauf 30.11.2026: Uhrzeit nachgetragen von seawolves.de (20:00); WIDERSPRUCH: live-inrostock.de nennt 18:30 – vor Freigabe prüfen – Widerspruch Tip-off bleibt offen (seawolves.de 20:00, live-inrostock.de 18:30) – Uhrzeit nicht übernehmen, bis geklärt; Link nur allgemeiner Spielplan; Quelle Nr. 25 „prüfen“. Linkcheck nicht möglich (keine Webrecherche in diesem Lauf). | 03.12.2026 Recherche: Widerspruch bleibt: seawolves.de/spielplan nennt am 03.12. Tip-off 20:00 (keine Verlegungsnotiz); inRostock-Eventseite (Hallenbetreiber, = Termin-Link) nennt 18:30 Uhr, Hausöffnung 17:00. Bei allen anderen Spielen passt inRostock exakt zum Vereinsspielplan (Hausöffnung 1,5 h vor Beginn) – hier nicht. Halle StadtHalle Rostock durch inRostock bestätigt. Beginn bleibt null. (Quelle: https://www.seawolves.de/spielplan/) | Frage an Laila: Seawolves vs. Bonn 02.01.: Verein sagt 20:00, StadtHalle (inRostock) sagt 18:30 (Hausöffnung 17:00). Willst du beim Ticketing/Verein nachfragen oder bis zur Klärung ohne Uhrzeit veröffentlichen? | 07.12.2026 Tiefenlauf: Fehlende Anwurfzeit 20:00 nachgetragen laut seawolves.de (Hausseite). Notiz Laila: 18:30 Spielstart (17:00 Einlass). Freigegeben von Laila am 2026-12-14. Einlass 17:00. 14.12.2026 Tiefenlauf: Keine echte Änderung: seawolves.de nennt seit 30.11. 20:00, Laila hat am 14.12. bewusst 18:30 (Einlass 17:00) freigegeben – Bestand bleibt, Widerspruch nur notieren. Tiefenlauf 21.12.2026: WIDERSPRUCH: seawolves.de (Startseite/Spielplan) nennt 20:00, Lailas Notiz vom 11.12. „18:30 Spielstart (17:00 Einlass)“ deckt sich mit der inRostock-Eventseite (Hallenbetreiber, Termin-Link). Keine neue Information – 20:00 stand schon seit 30.11. auf seawolves.de, Laila hat 18:30 am 14.12. bewusst freigegeben. Entscheidung: 18:30 bleibt (im Zweifel früher; Einlass 17:00), bleibt grün; Widerspruch nur notiert – vor dem Spieltag kurz bei Verein/Ticketing gegenchecken. | 26.12.2026: Beginn auf 20:00 geändert (Entscheidung Laila; seawolves.de und Baskets Bonn nennen 20:00, nur die StadtHalle 18:30)."
     },
     {
       "id": "2027-01-02-pasternack-bigband-neujahrskon-volkstheater-rostock",
@@ -1744,7 +1744,8 @@
       "bild_rechte": "kein Bild",
       "kurztext": "Die Pasternack Bigband begrüßt das neue Jahr mit einem Konzert im Großen Haus – swingende Bläser zum Start in 2027.",
       "status": "gruen",
-      "pruefnotiz": "Vertrauensliste, alle Pflichtfelder vollständig. Link = Monatsseite (Vertrauensliste). (Tiefenlauf 07.12.2026)"
+      "pruefnotiz": "Vertrauensliste, alle Pflichtfelder vollständig. Link = Monatsseite (Vertrauensliste). (Tiefenlauf 07.12.2026) | 26.12.2026: laut Monatsplan ausverkauft.",
+      "ticketstatus": "ausverkauft"
     },
     {
       "id": "2027-01-02-qualityland-volkstheater-rostock",
@@ -1769,8 +1770,7 @@
       "bild_rechte": "kein Bild",
       "kurztext": "„QualityLand“ nach Marc-Uwe Kling – eine bissige Zukunftssatire über Algorithmen, die alles besser wissen.",
       "status": "gruen",
-      "pruefnotiz": "Vertrauensliste, alle Pflichtfelder vollständig. (Tiefenlauf 07.12.2026) 14.12.2026 Tiefenlauf: Laut Monatsplan ausverkauft.",
-      "ticketstatus": "ausverkauft"
+      "pruefnotiz": "Vertrauensliste, alle Pflichtfelder vollständig. (Tiefenlauf 07.12.2026) 14.12.2026 Tiefenlauf: Laut Monatsplan ausverkauft. | 26.12.2026: laut Monatsplan wieder Karten erhältlich."
     },
     {
       "id": "2027-01-02-achtsam-morden-volkstheater-rostock",
