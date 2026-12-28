@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-24",
+  "stand": "2026-12-28",
   "termine": [
     {
       "titel": "Kammerkonzert – Beethoven, Schumann",
@@ -248,6 +248,14 @@
       "link": "https://www.fch.de/profis/spielplan.html",
       "grund": "Claude-Check 24.12.2026: laut fch.de Auswärtsspiel (1. FC Saarbrücken – F.C. Hansa, Sa 06.02.2027 16:30), kein Heimspiel in Rostock",
       "lauf": "2026-12-24"
+    },
+    {
+      "titel": "Nadine Beck & Rosa Schilling: »Vulva!«, »Penis!« und »Sex in echt« (Lesung & Gespräch)",
+      "datum": "2027-03-07",
+      "ort": "Literaturhaus Rostock (im Peter-Weiss-Haus)",
+      "link": "https://www.literaturhaus-rostock.de/veranstaltung/2027-03-07_nadine-beck-rosa-schilling-%c2%bbvulva%c2%ab-%c2%bbpenis%c2%ab-und-%c2%bbsex-in-echt%c2%ab/",
+      "grund": "Dublette von 2027-03-07-qffw-rosa-schilling-nadine-bec-peter-weiss-hau",
+      "lauf": "2026-12-28"
     }
   ]
 }
