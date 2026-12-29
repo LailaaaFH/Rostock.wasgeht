@@ -243,6 +243,7 @@ footer .logo b{color:var(--brick)}
 .map{height:min(68vh,580px);min-height:340px;border-radius:var(--radius);border:1px solid var(--line);background:var(--chip);z-index:0}
 .mappin{background:none;border:0}
 .mappin svg{display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.melocbtn{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#1a73e8;box-shadow:0 1px 5px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer;margin:0 10px 28px 0!important}
 .medot{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)}
 .leaflet-container{font:inherit}
 .leaflet-popup-content{margin:12px 14px;font-size:.9rem;line-height:1.4;min-width:220px}
@@ -917,6 +918,11 @@ footer .logo b{color:var(--brick)}
           attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende'}).addTo(MAP);
         MAP.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
         LAYER=L.layerGroup().addTo(MAP);
+        var Loc=L.Control.extend({options:{position:"bottomright"},onAdd:function(){
+          var b=L.DomUtil.create("button","melocbtn");b.type="button";b.title="Mein Standort";b.setAttribute("aria-label","Mein Standort auf der Karte zeigen");
+          b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+          L.DomEvent.disableClickPropagation(b);L.DomEvent.on(b,"click",locate);return b}});
+        MAP.addControl(new Loc());
         renderMap(true);
       }else{MAP.invalidateSize();renderMap(false)}
     }).catch(function(){$("map").innerHTML='<p class="mhint" style="padding:16px">Die Karte konnte gerade nicht geladen werden. Die Liste unten funktioniert trotzdem.</p>'});
