@@ -1,0 +1,6 @@
+# Statische Seite ohne Build-Schritt. Einzige Ausnahme: Beim Deploy werden für neue
+# Adressen aus events.json die Koordinaten für die Karte gesucht (orte.json).
+# Schlägt das fehl, wird trotzdem ganz normal veröffentlicht.
+[build]
+  publish = "."
+  command = "python3 tools/geocode.py events.json orte.json || true"
