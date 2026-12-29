@@ -511,35 +511,6 @@
       "pruefnotiz": "Format (Vortrag/Gespräch) nicht angegeben; Kooperation mit parteinaher Heinrich-Böll-Stiftung (keine Parteiveranstaltung) – bitte kurz bestätigen. (Tiefenlauf 2026-12-21)"
     },
     {
-      "id": "2027-02-13-eisbaden-und-atemkraft-strand-warnemuende",
-      "titel": "Eisbaden und Atemkraft",
-      "datum": "2027-02-13",
-      "datum_bis": null,
-      "beginn": "11:00",
-      "ende": "16:00",
-      "wiederholung": "einmalig",
-      "ort": "Strand Warnemünde, Rettungsturm 3 / Strandzugang 11",
-      "adresse": "Strandaufgang 11, 18119 Rostock-Warnemünde",
-      "stadtteil": "Warnemünde",
-      "bereich": "Sport/Märkte/Feste/Führungen",
-      "unterkategorie": "Mitmachaktion",
-      "musikrichtung": null,
-      "altersgruppe": "Erwachsene",
-      "preis": "kostenlos",
-      "barrierefrei": "unbekannt",
-      "link": "https://www.rostock.de/wintererlebnis-warnemuende",
-      "anbieter": "Tourismuszentrale Rostock & Warnemünde",
-      "quelle": "sammler",
-      "bild_rechte": "kein Bild",
-      "kurztext": "Winterliche Mitmachaktion am Strand von Warnemünde: rein ins kalte Wasser und dazu Atemübungen. Uhrzeit und Treffpunkt folgen.",
-      "status": "gelb",
-      "pruefnotiz": "Tourismuszentrale auf Vertrauensliste, aber Uhrzeit fehlt („Uhrzeit folgt“), Adresse/Treffpunkt fehlt, Link nur Übersichtsseite Wintererlebnis; Warnemünde im Gebiet. Linkcheck nicht möglich (keine Webrecherche in diesem Lauf). | 03.12.2026 Recherche: Treffpunkt laut Seite: Rettungsturm 3, Strandzugang 11, Seebad Warnemünde; Teilnahme kostenfrei, wetterabhängig, Haftungsverzicht nötig. Uhrzeit noch nicht genannt, PLZ für Treffpunkt nicht angegeben. (Quelle: https://www.rostock.de/wintererlebnis-warnemuende) | 17.12.2026: rostock.de/wintererlebnis-warnemuende nennt weiter keine Uhrzeit und keine Kontakt-Mail; Nachfrage-Text für das Kontaktformular an Laila gegeben. | 24.12.2026 Claude-Check: rostock.de nennt weiter keine Uhrzeit; Nachfrage über Kontaktformular rostock.de/kontakt (Text an Laila am 17.12.) bzw. bei den Rostocker Seehunden e. V. Tiefenlauf 28.12.2026: Zeit 11–16 Uhr nur von visit-mv.com (nicht vertraut, Fließtext teils mit Vorjahresdatum); rostock.de nennt weiter keine Uhrzeit → als Vorschlag eingetragen, bleibt gelb bis Bestätigung.",
-      "wiedervorlage": {
-        "ab": "2026-12-19",
-        "grund": "Treffpunkt laut Seite: Rettungsturm 3, Strandzugang 11, Seebad Warnemünde; Teilnahme kostenfrei, wetterabhängig, Haftungsverzicht nötig. Uhrzeit noch nicht genannt, PLZ für Treffpunkt nicht angegeben."
-      }
-    },
-    {
       "id": "2027-02-20-prof-dr-michael-tsokos-phaenom-stadthalle-rost",
       "titel": "Prof. Dr. Michael Tsokos – Phänomen Forensik",
       "datum": "2027-02-20",
