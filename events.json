@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-29",
+  "stand": "2026-12-30",
   "hinweis": "Pflege durch das Gremium (Sammler, Pruefer, Redaktion). Auf der Seite nur status 'gruen'; ?test=1 zeigt auch 'gelb'. Optionale Felder: datum_bis, wochentage (0=So..6=Sa), nur_gerade_tage, zusatzdaten (JJJJ-MM-TT), abgesagt.",
   "events": [
     {
@@ -16196,6 +16196,31 @@
       "kurztext": "Rein in die Ostsee: Eisbaden und Atemübungen mit zertifiziertem Trainer. Je nach Wetter. Zum Mitbaden brauchst du eine ausgefüllte Haftungserklärung.",
       "status": "gruen",
       "pruefnotiz": "Freigegeben nach Claude-Check (29.12.2026): Laila hat die Uhrzeit auf der Veranstaltungsseite der Tourismuszentrale gefunden (Screenshot rostock.de: 13.02.2027, 11:00–16:00 Uhr, Eintritt frei). Treffpunkt Rettungsturm 3 / Strandzugang 11, Wetterabhängigkeit und Haftungserklärung laut rostock.de/wintererlebnis-warnemuende. visit-mv.com nennt dieselbe Zeit und bittet um Anmeldung (Touristinformation), rostock.de erwähnt keine Anmeldung. Formular der Haftungserklärung am 29.12. dort nicht verlinkt. Adresse ist die des Hotels Neptun (Turm 3 liegt unterhalb)."
+    },
+    {
+      "id": "2027-01-05-kaffee-cupping-gerda-und-das-glueck",
+      "titel": "Kaffee-Cupping mit Paso Paso Coffee",
+      "datum": "2027-01-05",
+      "datum_bis": null,
+      "beginn": "16:00",
+      "ende": null,
+      "wiederholung": "einmalig",
+      "ort": "GERDA und das GLÜCK",
+      "adresse": "Fritz-Reuter-Str. 53, 18057 Rostock",
+      "stadtteil": "Kröpeliner-Tor-Vorstadt (KTV)",
+      "bereich": "Sport/Märkte/Feste/Führungen",
+      "unterkategorie": "Kulinarik",
+      "musikrichtung": null,
+      "altersgruppe": "alle",
+      "preis": "siehe Link",
+      "barrierefrei": "unbekannt",
+      "link": "https://www.instagram.com/gerda.und.das.glueck",
+      "anbieter": "Paso Paso Coffee & GERDA und das GLÜCK",
+      "quelle": "sammler",
+      "bild_rechte": "kein Bild",
+      "kurztext": "Was steckt alles in der Tasse? Beim Cupping probierst du dich durch die Kaffees von Paso Paso und hörst die Geschichten dahinter.",
+      "status": "gruen",
+      "pruefnotiz": "Von Laila aufgegeben (30.12.2026, Screenshot Instagram-Post paso_paso_coffee / gerda.und.das.glueck: Dienstag, 5. Januar, 16 Uhr). Ort laut Laila im Café. Adresse aus spinach.guide und plantspack.com. Preis und Anmeldung im Post nicht genannt."
     }
   ]
 }
