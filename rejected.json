@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-28",
+  "stand": "2026-12-31",
   "termine": [
     {
       "titel": "Kammerkonzert – Beethoven, Schumann",
@@ -256,6 +256,14 @@
       "link": "https://www.literaturhaus-rostock.de/veranstaltung/2027-03-07_nadine-beck-rosa-schilling-%c2%bbvulva%c2%ab-%c2%bbpenis%c2%ab-und-%c2%bbsex-in-echt%c2%ab/",
       "grund": "Dublette von 2027-03-07-qffw-rosa-schilling-nadine-bec-peter-weiss-hau",
       "lauf": "2026-12-28"
+    },
+    {
+      "titel": "Schwanensee (Gastspiel Theater Lübeck)",
+      "datum": "2027-01-16",
+      "ort": "Volkstheater Rostock – Großes Haus",
+      "link": "https://www.volkstheater-rostock.de/spielplan/monatsplan/2027-01/schwanensee/6158/",
+      "grund": "von Laila abgelehnt – Notiz: ist in Lübeck",
+      "lauf": "2026-12-31"
     }
   ]
 }
