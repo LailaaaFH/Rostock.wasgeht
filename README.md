@@ -20,7 +20,8 @@ Veranstaltungskalender für Rostock: Was geht heute, diese Woche und im ganzen J
 - `events.json` – alle Termine, gepflegt vom Prüfgremium (Sammler, Prüfer, Redaktion)
 - Auf der Seite erscheinen nur Termine mit `"status": "gruen"`
 - Testmodus: `?test=1` an die Adresse hängen, dann werden auch gelbe Termine (wartet auf Freigabe) angezeigt
-- Optionale Felder: `datum_bis`, `wochentage` (0 = So … 6 = Sa), `nur_gerade_tage`, `zusatzdaten`, `abgesagt`
+- Optionale Felder: `datum_bis`, `wochentage` (0 = So … 6 = Sa), `nur_gerade_tage`, `zusatzdaten`, `abgesagt`, `highlight`, `anzeige`
+- **Highlights** (Karte oben auf der Startseite): 5 Termine der nächsten 7 Tage, automatisch gemischt nach Tag, Ort und Kategorie. `"highlight": true` setzt einen Termin fest nach vorn, `"anzeige": true` ist für bezahlte Plätze: steht immer zuerst und trägt sichtbar „Anzeige“. Beides wirkt nur, solange der Termin in den nächsten 7 Tagen liegt.
 
 Lokal ansehen: Wegen `fetch` die Seite über einen kleinen Server öffnen (z. B. `python3 -m http.server`), nicht per Doppelklick.
 
