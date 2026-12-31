@@ -67,6 +67,54 @@ a{color:inherit}
 .search input{flex:1 1 240px;min-width:0;font:inherit;padding:12px 14px;border-radius:var(--radius);border:2px solid transparent;background:var(--harbor-ink);color:#0f1f2e}
 .search input:focus{border-color:var(--griffin);outline:none}
 
+/* Highlights: Karte rechts im Hafenband, auf schmalen Bildschirmen unter der Tagesleiste */
+.hero .wrap{grid-template-columns:minmax(0,1fr)}
+.hls{position:relative;min-width:0;display:flex;flex-direction:column;gap:10px}
+.hlhead{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px}
+.hlnav{display:flex;align-items:center;gap:2px}
+.hlnav button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;display:grid;place-items:center;width:24px;height:32px}
+.hlnav .hldot::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--harbor-ink);opacity:.4}
+.hlnav .hldot:hover::before{opacity:.75}
+.hlnav .hldot[aria-current="true"]::before{background:var(--griffin);opacity:1}
+.hlnav .hlplay{width:32px;margin-left:4px}
+.hlstack{display:grid;flex:1}
+.hlcard{grid-area:1/1;min-width:0;display:grid;grid-template-columns:86px minmax(0,1fr);background:#fff;color:#0f1f2e;border-radius:var(--radius);overflow:hidden;text-decoration:none;opacity:0;visibility:hidden}
+.hlcard.on{opacity:1;visibility:visible}
+.hldate{background:var(--griffin);color:#14202c;padding:16px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;border-right:2px dashed var(--harbor)}
+.hldate .dow,.hldate .mon{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.hldate .num{font-family:var(--font-display);font-weight:900;font-size:3.2rem;line-height:1}
+.hldate .tm{margin-top:auto;padding-top:10px;font-family:var(--font-mono);font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums}
+.hlbody{padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.hltags{display:flex;gap:6px;flex-wrap:wrap}
+.hlcard .cat{background:#e6ecf2}
+.hlcard .ad{font-size:.75rem;font-weight:700;padding:1px 7px;border:1px solid #0f1f2e;border-radius:4px}
+.hltitle{font-family:var(--font-display);font-weight:800;font-size:1.75rem;line-height:1.05;overflow-wrap:break-word;padding-bottom:.1em}
+.hltitle,.hltext{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.hlcard:hover .hltitle{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.hlven{font-size:.92rem;font-weight:600;line-height:1.35}
+.hltext{font-size:.9rem;line-height:1.45;color:#46566a}
+.hlprice{margin-top:auto;font-size:.88rem;font-weight:700}
+@media (prefers-reduced-motion:no-preference){.hlcard{transition:opacity .45s ease,visibility .45s}}
+@media (min-width:1080px){
+  .hero .wrap.has-hl{grid-template-columns:minmax(0,1fr) 380px;column-gap:40px}
+  .has-hl > *{grid-column:1}
+  .has-hl .hls{grid-column:2;grid-row:1/span 4;align-self:start;margin-top:-6px}
+  .hlcard{min-height:330px}
+  .hltitle{font-size:2.3rem;line-height:1;-webkit-line-clamp:4}
+  .hltext{-webkit-line-clamp:7}
+  /* lange Wochentage: kleiner setzen, damit die Tagesleiste beim Umschalten nicht springt */
+  .has-hl h1{min-height:calc(1.76 * clamp(2.8rem,8vw,6.2rem))}
+  .has-hl h1.long{font-size:clamp(2.8rem,5.6vw,4.3rem);min-height:calc(1.76 * clamp(2.8rem,8vw,6.2rem));align-content:end}
+}
+@media (max-width:1079px){
+  .hltext{display:none}
+  .hltitle{font-size:1.45rem;-webkit-line-clamp:2}
+  .hlcard{grid-template-columns:76px minmax(0,1fr)}
+  .hldate,.hlbody{padding-block:12px}
+  .hlbody{gap:6px}
+  .hldate .num{font-size:2.4rem}
+}
+
 /* Fahrplan-Leiste */
 .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .day{flex:0 0 auto;min-width:76px;text-align:left;font:inherit;color:inherit;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:8px 12px;cursor:pointer}
@@ -365,6 +413,10 @@ footer .logo b{color:var(--brick)}
       <input id="q" type="search" placeholder="Band, Ort oder Stichwort, z. B. Quiz" autocomplete="off">
     </form>
     <div class="days" id="days" role="group" aria-label="Tag wählen"></div>
+    <section class="hls" id="hls" aria-label="Highlights der Woche" hidden>
+      <div class="hlhead"><span class="eyebrow">Highlights</span><div class="hlnav" id="hlnav"></div></div>
+      <div class="hlstack" id="hlstack"></div>
+    </section>
   </div>
 </section>
 
@@ -511,7 +563,8 @@ footer .logo b{color:var(--brick)}
         var s=iso(e.datum), en=iso(e.datum_bis)||s;
         var base={t:e.beginn||(e.datum_bis?"ganztägig":"Uhrzeit folgt"),title:e.titel,venue:e.ort||"",dist:distOf(e),cat:catOf(e),
           price:priceOf(e),stop:"",link:e.link||"",geo:(e.adresse||"").trim()||(e.ort||"").trim(),addr:e.adresse||"",text:e.kurztext||"",gelb:e.status!=="gruen",
-          hl:!!e.datum_bis||/festival/i.test(e.unterkategorie||""),range:e.datum_bis?fmtRange(s,en):"",s:s};
+          hl:!!e.datum_bis||/festival/i.test(e.unterkategorie||""),range:e.datum_bis?fmtRange(s,en):"",s:s,
+          top:e.highlight===true,ad:e.anzeige===true,days:Math.round((en-s)/864e5)+1,kind:(e.unterkategorie||"").toLowerCase()};
         base.sub=subOf(e,base.cat);base.sub.forEach(function(x){SEEN[base.cat+":"+x]=1});
         if(DISTRICTS.indexOf(base.dist)<0)DISTRICTS.push(base.dist);
         occurrences(e).forEach(function(d){
@@ -611,6 +664,7 @@ footer .logo b{color:var(--brick)}
     var d=dateFor(state.day);
     $("listHead").textContent=dayName(state.day)+", "+d.getDate()+". "+MON[d.getMonth()];
     $("heroWhen").textContent=state.day===0?"heute":state.day===1?"morgen":"am "+DOWL[d.getDay()];
+    document.querySelector(".hero h1").classList.toggle("long",state.day>1);
     $("result").textContent=items.length+(items.length===1?" Termin":" Termine")+(any(state.dist)?" in "+names(state.dist):"");
     if(!items.length){
       var from=dateFor(state.day), seenT={}, up=OCC.filter(function(e){
@@ -644,6 +698,85 @@ footer .logo b{color:var(--brick)}
     return t+(e.gelb?' <span class="pend">wartet auf Freigabe</span>':'');
   }
   function render(){renderDays();renderCats();renderDistricts();renderList()}
+
+  /* ---------- Highlights ----------
+     Fünf Termine der nächsten 7 Tage. "anzeige": true (bezahlt, wird gekennzeichnet) und "highlight": true
+     in events.json kommen zuerst; den Rest füllt die Seite selbst mit einer Mischung aus Tagen, Orten und Kategorien. */
+  var HLN=5, HLMS=7000;
+  function pickHighlights(){
+    var now=new Date(), hm=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2), out=[];
+    var pool=EVENTS.filter(function(e){return !e.gelb&&!(e.d===0&&/^\d\d:\d\d/.test(e.t)&&e.t<=hm)})
+      .sort(function(a,b){return a.d-b.d||(a.t<b.t?-1:a.t>b.t?1:0)});
+    function score(e){
+      if(out.some(function(o){return o.title===e.title}))return -1e9;
+      var s=-e.d*.3;
+      if(e.ad)s+=2000;else if(e.top)s+=1000;
+      if(e.d===0)s+=1;
+      if(e.days>7)s-=4;
+      if(e.days>1&&e.days<8||/konzert|festival|party|musical|sport|basketball|handball|fußball|fest$|markt/.test(e.kind))s+=1.5;
+      if(/führung/.test(e.kind))s-=1.5;
+      if(/treffen|vortrag|beratung|workshop|einführung/.test(e.kind))s-=4;
+      if(!e.text)s-=1;
+      out.forEach(function(o){
+        if(o.cat===e.cat)s-=2;
+        if(o.d===e.d)s-=e.d===0?1:2;
+        if(o.venue.split(" – ")[0]===e.venue.split(" – ")[0])s-=3;
+      });
+      return s;
+    }
+    while(out.length<HLN&&pool.length){
+      var best=null,bs=-1e8;
+      pool.forEach(function(e){var s=score(e);if(s>bs){bs=s;best=e}});
+      if(!best)break;
+      out.push(best);pool.splice(pool.indexOf(best),1);
+    }
+    return out.sort(function(a,b){return (b.ad?1:0)-(a.ad?1:0)||a.d-b.d||(a.t<b.t?-1:1)});
+  }
+  function renderHighlights(){
+    var l=pickHighlights(), box=$("hls"), cur=0, timer=null, hold=false;
+    var play=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(!l.length)return;
+    $("hlstack").innerHTML=l.map(function(e){
+      var tag=e.link?'a href="'+esc(e.link)+'" target="_blank" rel="noopener'+(e.ad?' sponsored':'')+'"':'div';
+      return '<'+tag+' class="hlcard"><span class="hldate"><span class="dow">'+(e.d===0?"Heute":e.d===1?"Morgen":DOW[e.date.getDay()])+'</span><span class="num">'+e.date.getDate()+'</span><span class="mon">'+MON[e.date.getMonth()]+'</span>'+
+        (/^\d/.test(e.t)?'<span class="tm">'+esc(e.t)+'</span>':'')+'</span>'+
+        '<span class="hlbody"><span class="hltags">'+(e.ad?'<span class="ad">Anzeige</span>':'')+'<span class="cat" style="--c:'+CATS[e.cat]+'">'+e.cat+'</span></span>'+
+        '<span class="hltitle">'+esc(e.title.replace(/\s*\([^()]*\)$/,"")||e.title)+'</span><span class="hlven">'+esc(e.venue)+'</span>'+
+        (e.text?'<span class="hltext">'+esc(e.text)+'</span>':'')+
+        (e.price&&!/siehe link/i.test(e.price)?'<span class="hlprice">'+(e.price==="frei"?"Eintritt frei":esc(e.price))+'</span>':'')+'</span></'+(e.link?'a':'div')+'>';
+    }).join("");
+    $("hlnav").innerHTML=l.length<2?"":l.map(function(e,i){return '<button type="button" class="hldot" data-i="'+i+'" aria-label="Highlight '+(i+1)+' von '+l.length+': '+esc(e.title)+'"></button>'}).join("")+
+      '<button type="button" class="hlplay"></button>';
+    var cards=$("hlstack").children, dots=$("hlnav").querySelectorAll(".hldot"), pb=$("hlnav").querySelector(".hlplay");
+    function show(i){
+      cur=(i+l.length)%l.length;
+      for(var n=0;n<cards.length;n++){cards[n].classList.toggle("on",n===cur);if(dots[n])dots[n].setAttribute("aria-current",String(n===cur))}
+    }
+    function tick(){clearInterval(timer);timer=null;if(play&&!hold&&l.length>1)timer=setInterval(function(){if(!document.hidden&&!$("viewHome").hidden)show(cur+1)},HLMS)}
+    function icon(){
+      if(!pb)return;
+      pb.setAttribute("aria-label",play?"Durchlauf anhalten":"Durchlauf starten");
+      pb.innerHTML='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="'+(play?"M2 1h3.5v12H2zM8.5 1H12v12H8.5z":"M3 1l9 6-9 6z")+'"/></svg>';
+    }
+    $("hlnav").addEventListener("click",function(ev){
+      var b=ev.target.closest("button");if(!b)return;
+      if(b===pb)play=!play;else{show(+b.dataset.i);play=false}
+      icon();tick();
+    });
+    var stack=$("hlstack"), x0=null, y0=0;
+    stack.addEventListener("pointerenter",function(ev){if(ev.pointerType==="mouse"){hold=true;tick()}});
+    stack.addEventListener("pointerleave",function(ev){if(ev.pointerType==="mouse"){hold=false;tick()}});
+    stack.addEventListener("focusin",function(){hold=true;tick()});
+    stack.addEventListener("focusout",function(){hold=false;tick()});
+    stack.addEventListener("touchstart",function(ev){x0=ev.touches[0].clientX;y0=ev.touches[0].clientY},{passive:true});
+    stack.addEventListener("touchend",function(ev){
+      if(x0===null)return;
+      var t=ev.changedTouches[0], dx=t.clientX-x0;x0=null;
+      if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(t.clientY-y0)){show(cur+(dx<0?1:-1));play=false;icon();tick()}
+    },{passive:true});
+    box.hidden=false;box.parentNode.classList.add("has-hl");
+    show(0);icon();tick();
+  }
 
   $("days").addEventListener("click",function(ev){var b=ev.target.closest(".day");if(!b)return;state.day=+b.dataset.o;render()});
   $("cats").addEventListener("click",function(ev){if(catClick(state,ev))render()});
@@ -972,7 +1105,7 @@ footer .logo b{color:var(--brick)}
     else window.scrollTo(0,0);
   }
   window.addEventListener("hashchange",route);
-  loadEvents().then(function(){DISTRICTS.sort(function(a,b){return a.localeCompare(b,"de")});render();route();});
+  loadEvents().then(function(){DISTRICTS.sort(function(a,b){return a.localeCompare(b,"de")});render();renderHighlights();route();});
 })();
 </script>
 </body>
