@@ -16267,6 +16267,31 @@
       "kurztext": "Eröffnung der Sonderausstellung „Was das Auge sah“ im Kulturhistorischen Museum.",
       "status": "gruen",
       "pruefnotiz": "Freigegeben nach Claude-Check am 31.12.2026. Notiz Laila: Tippfehler auf der Seite, Eröffnung ist am 20.11.2027 (Laufzeit ab 21.11.2027)."
+    },
+    {
+      "id": "2027-01-16-cykelbude-flohmarkt",
+      "titel": "Cykelbude Flohmarkt",
+      "datum": "2027-01-16",
+      "datum_bis": null,
+      "beginn": "11:00",
+      "ende": "16:00",
+      "wiederholung": "einmalig",
+      "ort": "Cykelbude",
+      "adresse": "Doberaner Str. 43D, 18057 Rostock",
+      "stadtteil": "Kröpeliner-Tor-Vorstadt (KTV)",
+      "bereich": "Sport/Märkte/Feste/Führungen",
+      "unterkategorie": "Flohmarkt",
+      "musikrichtung": null,
+      "altersgruppe": "alle",
+      "preis": "siehe Link",
+      "barrierefrei": "unbekannt",
+      "link": "https://www.instagram.com/cykelbude",
+      "anbieter": "Cykelbude",
+      "quelle": "sammler",
+      "bild_rechte": "kein Bild",
+      "kurztext": "Fahrräder, Teile, Kunst, Kultur und Mucke: Beim Flohmarkt der Cykelbude kannst du stöbern und vielleicht dein nächstes Rad finden.",
+      "status": "gruen",
+      "pruefnotiz": "Von Laila aufgegeben (31.12.2026, Screenshot Instagram-Post cykelbude: 16.01.27, 11–16 Uhr, Doberaner Str. 43D). PLZ ergänzt nach den übrigen Adressen der Doberaner Str. Preis und Standanmeldung auf dem Bild nicht genannt, Bildunterschrift nur angeschnitten."
     }
   ]
 }
