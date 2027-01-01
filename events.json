@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-31",
+  "stand": "2027-01-01",
   "hinweis": "Pflege durch das Gremium (Sammler, Pruefer, Redaktion). Auf der Seite nur status 'gruen'; ?test=1 zeigt auch 'gelb'. Optionale Felder: datum_bis, wochentage (0=So..6=Sa), nur_gerade_tage, zusatzdaten (JJJJ-MM-TT), abgesagt.",
   "events": [
     {
@@ -16468,6 +16468,31 @@
       "kurztext": "Hier werden Supermarkt-Gutscheine von Menschen mit Bezahlkarte gegen Bargeld getauscht. Du kannst auch zum Unterstützen kommen und einen Gutschein übernehmen.",
       "status": "gruen",
       "pruefnotiz": "Von Laila aufgegeben (31.12.2026, Screenshot Instagram-Beitrag neinzurbezahlkarterostock: Sa 16.01., 11–13 Uhr, Newcomer Café). Ort, Uhrzeit und Rhythmus (1. Mittwoch 16–19 Uhr, 3. Samstag 11–13 Uhr im Monat) sowie Ablauf und kostenlos auf neinzurbezahlkarterostock.de bestätigt; die Januar-Daten selbst stehen dort noch nicht (Stand 31.12.2026)."
+    },
+    {
+      "id": "2027-01-04-kunsthandwerkermarkt-warnow-park",
+      "titel": "Kunsthandwerkermarkt im Warnow Park",
+      "datum": "2027-01-04",
+      "datum_bis": "2027-01-09",
+      "beginn": "10:00",
+      "ende": "18:00",
+      "wiederholung": "täglich",
+      "ort": "Warnow Park",
+      "adresse": "Rigaer Str. 5, 18107 Rostock",
+      "stadtteil": "Lütten Klein",
+      "bereich": "Sport/Märkte/Feste/Führungen",
+      "unterkategorie": "Markt",
+      "musikrichtung": null,
+      "altersgruppe": "alle",
+      "preis": "kostenlos",
+      "barrierefrei": "unbekannt",
+      "link": "https://kunsthandwerkermarkt-mv.de/",
+      "anbieter": "Kunsthandwerkermärkte MV (@kunsthandwerkermarkte_mv)",
+      "quelle": "sammler",
+      "bild_rechte": "kein Bild",
+      "kurztext": "Holzkunst, Keramik, Schmuck, Bernstein und Korbwaren: Eine Woche lang kannst du im Warnow Park in Lütten Klein Kunsthandwerk entdecken.",
+      "status": "gruen",
+      "pruefnotiz": "Von Laila aufgegeben (01.01.2027, Screenshot Instagram-Post kunsthandwerkermarkte_mv: Plakat „Im Warnowpark, 04.–09. Januar, tägl. 10–18 Uhr“). Jahr aus dem Postdatum (Ende Dezember 2026) abgeleitet, 4.1. = Montag, 9.1. = Samstag. Datum, Uhrzeit, Adresse und freier Eintritt auf kunsthandwerkermarkt-mv.de bestätigt."
     }
   ]
 }
