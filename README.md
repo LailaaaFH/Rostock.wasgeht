@@ -25,6 +25,10 @@ Veranstaltungskalender für Rostock: Was geht heute, diese Woche und im ganzen J
 
 Lokal ansehen: Wegen `fetch` die Seite über einen kleinen Server öffnen (z. B. `python3 -m http.server`), nicht per Doppelklick.
 
+## Veröffentlichen
+
+Jeder Merge nach `main` löst bei Netlify eine Veröffentlichung aus und verbraucht Guthaben (Credits). Änderungen deshalb möglichst bündeln. Ist das Guthaben leer, überspringt Netlify die Veröffentlichung („Deploy skipped“) und holt sie nicht von selbst nach: Dann geht alles mit der nächsten Veröffentlichung live. Nach jedem Merge auf rostock-wasgeht.de nachsehen.
+
 ## Karte und Orte
 
 - `orte.json` – Koordinaten je Adresse (Schlüssel: Feld `adresse`, sonst `ort`). Fehlende Orte sucht `tools/geocode.py` beim Netlify-Deploy automatisch bei OpenStreetMap (Nominatim); vorhandene Einträge werden nie überschrieben, Korrekturen also einfach dort eintragen.
